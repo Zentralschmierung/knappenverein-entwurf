@@ -46,6 +46,20 @@ nav.haupt a.knopf{margin-left:8px;padding:10px 16px;color:#1a1a1a}
 .menuknopf{display:none;background:none;border:0;color:#fff;font-size:28px;width:44px;height:44px;cursor:pointer}
 
 /* Seiten */
+.berichte{display:grid;gap:12px}
+.bericht{background:#fff;border:1px solid var(--linie);border-left:4px solid var(--gold);border-radius:8px;overflow:hidden}
+.bericht summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:18px;padding:18px 22px}
+.bericht summary::-webkit-details-marker{display:none}
+.bericht summary:hover{background:#faf7ef}
+.b-art{flex:0 0 auto;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--golddunkel);min-width:92px}
+.b-titel{flex:1;display:flex;flex-direction:column;gap:3px}
+.b-titel b{font-family:Georgia,serif;font-size:20px;font-weight:600}
+.b-titel small{color:#666;font-size:15px}
+.b-pfeil{flex:0 0 auto;width:12px;height:12px;border-right:2px solid var(--golddunkel);border-bottom:2px solid var(--golddunkel);transform:rotate(45deg);transition:transform .25s;margin:-6px 4px 0}
+.bericht[open] .b-pfeil{transform:rotate(225deg);margin-top:6px}
+.bericht[open] summary{border-bottom:1px solid var(--linie)}
+.b-inhalt{padding:22px}
+@media(max-width:640px){.bericht summary{flex-wrap:wrap;gap:6px 12px;padding:16px}.b-art{min-width:0;width:100%}.b-titel{flex:1 1 0}}
 .seite{display:block}
 html.js .seite{display:none}
 html.js .seite.zeigen{display:block}
@@ -394,9 +408,17 @@ footer a:hover{color:var(--gold2)}
   <div class="seitenkopf"><div class="wrap"><div class="pfad"><a href="#start">Start</a> › Aktuelles</div><h1>Aktuelles</h1><p>Neuigkeiten, Rückblicke und Termine aus dem Vereinsleben.</p></div></div>
   <section class="band"><div class="wrap">
     <div class="gedenken"><span class="kreuz">✝</span><div><b class="serif" style="font-size:20px">Wir trauern um unseren Vereinskameraden Heinz Plückelmann.</b></div></div>
-    <div style="margin-top:44px"><div class="kicker">Neu</div><h2>Der Terminplan 2027 ist online!</h2><p class="text"><a href="#termine">Alle Termine ansehen →</a></p></div>
-    <div style="margin-top:44px"><div class="kicker">Rückblick</div><h2>Barbarafeier 2026</h2><p class="klein" style="margin-bottom:18px">Unser Rückblick in zehn Seiten – zum Lesen antippen.</p>
-      <div class="galerie hoch" data-galerie="barbara"><button data-g="barbara" data-i="0" aria-label="Bild 1 vergrößern"><img width="990" height="1400" src="img/barbara_2026_barbarafeier_2026_rueckblick_1_jpg.jpg" alt=""></button><button data-g="barbara" data-i="1" aria-label="Bild 2 vergrößern"><img width="990" height="1400" src="img/barbara_2026_barbarafeier_2026_rueckblick_2_jpg.jpg" alt=""></button><button data-g="barbara" data-i="2" aria-label="Bild 3 vergrößern"><img width="990" height="1400" src="img/barbara_2026_barbarafeier_2026_rueckblick_3_jpg.jpg" alt=""></button><button data-g="barbara" data-i="3" aria-label="Bild 4 vergrößern"><img width="990" height="1400" src="img/barbara_2026_barbarafeier_2026_rueckblick_4_jpg.jpg" alt=""></button><button data-g="barbara" data-i="4" aria-label="Bild 5 vergrößern"><img width="990" height="1400" src="img/barbara_2026_barbarafeier_2026_rueckblick_5_jpg.jpg" alt=""></button><button data-g="barbara" data-i="5" aria-label="Bild 6 vergrößern"><img width="990" height="1400" src="img/barbara_2026_barbarafeier_2026_rueckblick_6_jpg.jpg" alt=""></button><button data-g="barbara" data-i="6" aria-label="Bild 7 vergrößern"><img width="990" height="1400" src="img/barbara_2026_barbarafeier_2026_rueckblick_7_jpg.jpg" alt=""></button><button data-g="barbara" data-i="7" aria-label="Bild 8 vergrößern"><img width="990" height="1400" src="img/barbara_2026_barbarafeier_2026_rueckblick_8_jpg.jpg" alt=""></button><button data-g="barbara" data-i="8" aria-label="Bild 9 vergrößern"><img width="990" height="1400" src="img/barbara_2026_barbarafeier_2026_rueckblick_9_jpg.jpg" alt=""></button><button data-g="barbara" data-i="9" aria-label="Bild 10 vergrößern"><img width="990" height="1400" src="img/barbara_2026_barbarafeier_2026_rueckblick_10_jpg.jpg" alt=""></button></div></div>
+    <p class="klein" style="margin:36px 0 14px">Zum Lesen einfach auf einen Bericht tippen.</p>
+    <div class="berichte">
+      <details class="bericht">
+        <summary><span class="b-art">Neu</span><span class="b-titel"><b>Der Terminplan 2027 ist online!</b><small>Alle Feste, Fahrten und Versammlungen im neuen Jahr auf einen Blick.</small></span><span class="b-pfeil" aria-hidden="true"></span></summary>
+        <div class="b-inhalt"><p class="text">Von der Jahreshauptversammlung bis zur Barbarafeier: Im Terminplan 2027 finden Sie alle Veranstaltungen des Knappenvereins. Jeden Termin können Sie mit einem Klick in Ihren Kalender übernehmen.</p><div class="knoepfe" style="margin-top:14px"><a class="knopf gold" href="#termine">Alle Termine ansehen</a></div></div>
+      </details>
+      <details class="bericht">
+        <summary><span class="b-art">Rückblick</span><span class="b-titel"><b>Barbarafeier 2026</b><small>Unser Rückblick in zehn Seiten – mit vielen Bildern.</small></span><span class="b-pfeil" aria-hidden="true"></span></summary>
+        <div class="b-inhalt"><p class="klein" style="margin-bottom:18px">Zum Lesen eine Seite antippen.</p><div class="galerie hoch" data-galerie="barbara"><button data-g="barbara" data-i="0" aria-label="Bild 1 vergrößern"><img width="990" height="1400" src="img/barbara_2026_barbarafeier_2026_rueckblick_1_jpg.jpg" alt=""></button><button data-g="barbara" data-i="1" aria-label="Bild 2 vergrößern"><img width="990" height="1400" src="img/barbara_2026_barbarafeier_2026_rueckblick_2_jpg.jpg" alt=""></button><button data-g="barbara" data-i="2" aria-label="Bild 3 vergrößern"><img width="990" height="1400" src="img/barbara_2026_barbarafeier_2026_rueckblick_3_jpg.jpg" alt=""></button><button data-g="barbara" data-i="3" aria-label="Bild 4 vergrößern"><img width="990" height="1400" src="img/barbara_2026_barbarafeier_2026_rueckblick_4_jpg.jpg" alt=""></button><button data-g="barbara" data-i="4" aria-label="Bild 5 vergrößern"><img width="990" height="1400" src="img/barbara_2026_barbarafeier_2026_rueckblick_5_jpg.jpg" alt=""></button><button data-g="barbara" data-i="5" aria-label="Bild 6 vergrößern"><img width="990" height="1400" src="img/barbara_2026_barbarafeier_2026_rueckblick_6_jpg.jpg" alt=""></button><button data-g="barbara" data-i="6" aria-label="Bild 7 vergrößern"><img width="990" height="1400" src="img/barbara_2026_barbarafeier_2026_rueckblick_7_jpg.jpg" alt=""></button><button data-g="barbara" data-i="7" aria-label="Bild 8 vergrößern"><img width="990" height="1400" src="img/barbara_2026_barbarafeier_2026_rueckblick_8_jpg.jpg" alt=""></button><button data-g="barbara" data-i="8" aria-label="Bild 9 vergrößern"><img width="990" height="1400" src="img/barbara_2026_barbarafeier_2026_rueckblick_9_jpg.jpg" alt=""></button><button data-g="barbara" data-i="9" aria-label="Bild 10 vergrößern"><img width="990" height="1400" src="img/barbara_2026_barbarafeier_2026_rueckblick_10_jpg.jpg" alt=""></button></div></div>
+      </details>
+    </div>
     <div class="spende" style="margin-top:60px">
       <div class="text"><div class="kicker">Unterstützen</div><h2>Zum Erhalt und für die Renovierung unseres Knappenheims sind wir für jede Spende dankbar!</h2><p>Den Überweisungsträger finden Sie rechts. Vielen Dank und Glück auf!</p></div>
       <button style="border:0;background:none;padding:0" data-einzel="img/knappen_ueberweisungstraeger_sepa_jpg.jpg"><img width="989" height="1400" src="img/knappen_ueberweisungstraeger_sepa_jpg.jpg" alt="Überweisungsträger für Spenden"></button>
