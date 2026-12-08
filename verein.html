@@ -408,7 +408,7 @@ footer a:hover{color:var(--gold2)}
   <div class="wrap kopf">
     <a class="marke" href="#start"><img width="611" height="606" src="img/knappen_bild2_png.jpg" alt="Logo Knappenverein Walsum"><div><b>Knappenverein Walsum</b><span>seit 2003 · Duisburg</span></div></a>
     <nav class="haupt" id="nav">
-      <a href="#start">Start</a><a href="#ueber-uns">Über uns</a><a href="#museum">Museum</a><a href="#aktuelles">Aktuelles</a><a href="#termine">Termine</a><a href="#geschichte">Geschichte</a><a href="#kontakt">Kontakt</a>
+      <a href="#start">Start</a><a href="#ueber-uns">Über uns</a><a href="#museum">Museum</a><a href="#aktuelles">Aktuelles</a><a href="#termine">Termine</a><a href="#geschichte">Geschichte</a><a href="#steigerlied">♪ Steigerlied</a><a href="#kontakt">Kontakt</a>
       <a class="knopf gold" href="#besuch">Besuch anmelden</a>
     </nav>
     <button class="menuknopf" id="menuknopf" aria-label="Menü öffnen" aria-expanded="false">☰</button>
@@ -588,7 +588,7 @@ footer a:hover{color:var(--gold2)}
 
 <!-- STEIGERLIED -->
 <div class="seite" id="steigerlied">
-  <div class="seitenkopf"><div class="wrap"><div class="pfad"><a href="#start">Start</a> › <a href="#geschichte">Geschichte</a> › Steigerlied</div><h1>Unser Steigerlied</h1><p>Das Lied der Bergleute – zum Anhören und Mitsingen, mit allen sieben Strophen.</p></div></div>
+  <div class="seitenkopf"><div class="wrap"><div class="pfad"><a href="#start">Start</a> › Steigerlied</div><h1>Unser Steigerlied</h1><p>Das Lied der Bergleute – zum Anhören und Mitsingen, mit allen sieben Strophen.</p></div></div>
   <section class="band"><div class="wrap sl">
     <div class="sl-links">
       <div class="sl-spieler" id="slSpieler">
@@ -1011,7 +1011,7 @@ document.querySelectorAll('[data-form]').forEach(f => f.querySelector('[data-sen
 const nav = document.getElementById('nav'), mk = document.getElementById('menuknopf');
 mk.addEventListener('click', () => { const auf = nav.classList.toggle('auf'); mk.setAttribute('aria-expanded', auf); });
 const SEITEN = ['start','ueber-uns','vorstand','museum','aktuelles','termine','geschichte','steigerlied','besuch','rundgang','gaestebuch','kontakt','mitglied','partner','impressum','datenschutz'];
-const HAUPT = {rundgang:'museum',vorstand:'ueber-uns',mitglied:'kontakt',gaestebuch:'museum',steigerlied:'geschichte',partner:'',impressum:'',datenschutz:''};
+const HAUPT = {rundgang:'museum',vorstand:'ueber-uns',mitglied:'kontakt',gaestebuch:'museum',partner:'',impressum:'',datenschutz:''};
 const route = () => {
   let h = location.hash.slice(1); if (!SEITEN.includes(h)) h = 'start';
   document.querySelectorAll('.seite').forEach(s => s.classList.toggle('zeigen', s.id === h));
