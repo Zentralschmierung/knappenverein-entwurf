@@ -147,6 +147,12 @@ html.js .schnuppe{animation:schnuppe 1.5s cubic-bezier(.4,.1,.6,1) 3.2s 1 forwar
 @keyframes schnuppe{0%{opacity:0;transform:translate(0,0) rotate(-24deg) scaleX(.3)}12%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translate(-46vw,21vw) rotate(-24deg) scaleX(1)}}
 @media(max-width:640px){.schnuppe{width:110px;top:12vh}@keyframes schnuppe{0%{opacity:0;transform:translate(0,0) rotate(-24deg) scaleX(.3)}12%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translate(-60vw,27vw) rotate(-24deg) scaleX(1)}}}
 @media(prefers-reduced-motion:reduce){html.js .schnuppe{animation:none}}
+.signale{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.signal{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid rgba(227,194,90,.35);background:rgba(227,194,90,.08);color:inherit;font:inherit;cursor:pointer;transition:background .2s,transform .2s}
+.signal:hover{background:rgba(227,194,90,.18)}.signal.klingt{background:var(--gold);color:#111;transform:scale(1.03)}
+.signal i{grid-row:span 2;font-style:normal;color:var(--gold);letter-spacing:1px;font-size:11px;min-width:44px}.signal.klingt i{color:#111}
+.signal b{font-size:14px}.signal span{font-size:12.5px;opacity:.8}
+@media(max-width:420px){.signale{grid-template-columns:1fr}}
 .tafel p+p{margin-top:8px}.tafel .klein{font-size:12px;opacity:.6;margin-top:10px}
 .steuer{position:fixed;left:14px;bottom:14px;z-index:60;display:flex;gap:8px}
 .autofahrt{background:rgba(11,12,14,.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;border:1px solid var(--gold);border-radius:22px;padding:9px 16px;font:600 13px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:.5px;cursor:pointer}
@@ -201,7 +207,23 @@ html:not(.js) .steuer{display:none}
     </div>
   </section>
 
-  <section class="schritt rechts abwaerts">
+    <section class="schritt rechts">
+    <div class="tafel">
+      <div class="kicker">Bevor es losgeht</div>
+      <h2>Die Anschläge am Schacht</h2>
+      <p>Der <b>Anschläger</b> gibt dem Fördermaschinisten oben mit der Schachtglocke Signale. Im deutschen Steinkohlenbergbau galten meist dieselben:</p>
+      <div class="signale">
+        <button type="button" class="signal" data-n="1"><i>●</i><b>1 Schlag</b><span>Halt</span></button>
+        <button type="button" class="signal" data-n="2"><i>●●</i><b>2 Schläge</b><span>Auf</span></button>
+        <button type="button" class="signal" data-n="3"><i>●●●</i><b>3 Schläge</b><span>Hängen – abwärts</span></button>
+        <button type="button" class="signal" data-n="4"><i>●●●●</i><b>4 Schläge</b><span>Seilfahrt – Menschen im Korb</span></button>
+      </div>
+      <p><b>Kohle oder Material:</b> Es reichen die Fahrsignale, und die Maschine darf schnell fahren. <b>Personen:</b> Erst kündigt der Anschläger mit 4 Schlägen die Seilfahrt an. Dann fährt der Korb mit der sanfteren Seilfahrt-Geschwindigkeit, und Kohle wird in dieser Zeit nicht gefördert.</p>
+      <p class="klein">Zum Anhören auf ein Signal tippen. Bei unserer Einfahrt hörst du gleich 4 Schläge (Seilfahrt), danach 3 (Hängen).</p>
+    </div>
+  </section>
+
+<section class="schritt abwaerts">
     <div class="tafel">
       <div class="kicker">Die Seilscheiben drehen sich</div>
       <h2>Jetzt geht es abwärts.</h2>
@@ -209,7 +231,7 @@ html:not(.js) .steuer{display:none}
     </div>
   </section>
 
-  <section class="schritt">
+  <section class="schritt rechts">
     <div class="tafel">
       <div class="kicker">Tempo im Schacht</div>
       <div class="zahl">bis 20 m/s</div>
@@ -220,7 +242,7 @@ html:not(.js) .steuer{display:none}
     </div>
   </section>
 
-  <section class="schritt rechts">
+  <section class="schritt">
     <div class="tafel">
       <div class="kicker">Glück auf!</div>
       <h2>Der Gruß der Bergleute</h2>
@@ -228,7 +250,7 @@ html:not(.js) .steuer{display:none}
     </div>
   </section>
 
-  <section class="schritt">
+  <section class="schritt rechts">
     <div class="tafel">
       <div class="kicker">1953 und 1956</div>
       <h2>Zwei Türme, zwei Namen</h2>
@@ -236,7 +258,7 @@ html:not(.js) .steuer{display:none}
     </div>
   </section>
 
-  <section class="schritt rechts">
+  <section class="schritt">
     <div class="tafel">
       <div class="kicker">1960</div>
       <div class="zahl">6.814</div>
@@ -245,7 +267,7 @@ html:not(.js) .steuer{display:none}
     </div>
   </section>
 
-  <section class="schritt">
+  <section class="schritt rechts">
     <div class="tafel">
       <div class="kicker">Es wird warm</div>
       <h2>Je tiefer, desto heißer</h2>
@@ -253,7 +275,7 @@ html:not(.js) .steuer{display:none}
     </div>
   </section>
 
-  <section class="schritt rechts">
+  <section class="schritt">
     <div class="tafel">
       <div class="kicker">1968</div>
       <h2>Teil der Ruhrkohle AG</h2>
@@ -261,7 +283,7 @@ html:not(.js) .steuer{display:none}
     </div>
   </section>
 
-  <section class="schritt">
+  <section class="schritt rechts">
     <div class="tafel">
       <div class="kicker">1982</div>
       <div class="zahl">3,39 Mio. t</div>
@@ -270,7 +292,7 @@ html:not(.js) .steuer{display:none}
     </div>
   </section>
 
-  <section class="schritt rechts">
+  <section class="schritt">
     <div class="tafel">
       <div class="kicker">2002</div>
       <div class="zahl">5,5 m</div>
@@ -279,7 +301,7 @@ html:not(.js) .steuer{display:none}
     </div>
   </section>
 
-  <section class="schritt">
+  <section class="schritt rechts">
     <div class="tafel">
       <div class="kicker">1936</div>
       <div class="zahl">833 m</div>
@@ -288,7 +310,7 @@ html:not(.js) .steuer{display:none}
     </div>
   </section>
 
-  <section class="schritt rechts">
+  <section class="schritt">
     <div class="tafel">
       <div class="kicker">1966</div>
       <div class="zahl">913 m</div>
@@ -297,7 +319,7 @@ html:not(.js) .steuer{display:none}
     </div>
   </section>
 
-  <section class="schritt">
+  <section class="schritt rechts">
     <div class="tafel">
       <div class="kicker">Bis heute</div>
       <h2>Das Wasser muss raus</h2>
@@ -443,7 +465,7 @@ html:not(.js) .steuer{display:none}
   const tempo = () => { const m = document.querySelector('main'); return Math.max(40, (m.offsetTop + m.offsetHeight - innerHeight) / dauer); };
   const zeigKnopf = () => { knopf.textContent = an ? '❚❚  Fahrt anhalten' : '▶  Automatisch einfahren'; knopf.classList.toggle('aus', !an); knopf.dataset.k = an ? '❚❚ Halt' : '▶ Fahrt'; };
   const selbst = () => { pause = performance.now() + 4000; };
-  ['wheel', 'touchstart', 'touchmove', 'keydown', 'mousedown'].forEach(ev => addEventListener(ev, e => { if (e.target === knopf || (e.target.closest && e.target.closest('#vollbild, #ton'))) return; selbst(); }, {passive:true}));
+  ['wheel', 'touchstart', 'touchmove', 'keydown', 'mousedown'].forEach(ev => addEventListener(ev, e => { if (e.target === knopf || (e.target.closest && e.target.closest('#vollbild, #ton, .signal'))) return; selbst(); }, {passive:true}));
   knopf.addEventListener('click', () => { an = !an; pause = performance.now() + (an ? 300 : 0); zeigKnopf(); });
   const fahrt = t => {
     const dt = Math.min(.1, (t - letzt) / 1000); letzt = t;
@@ -477,7 +499,7 @@ html:not(.js) .steuer{display:none}
     const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 700 + Math.random() * 500; bp.Q.value = 4;
     const g = ac.createGain(), t = ac.currentTime; g.gain.setValueAtTime(.18 * st, t); g.gain.exponentialRampToValueAtTime(.001, t + .07);
     s.connect(bp).connect(g).connect(gMaster); s.start(t); };
-  const glocke = () => { [0, .55, 1.1].forEach(v => { const t = ac.currentTime + v;
+  const glocke = (zeiten = [0, .5, 1, 1.5, 3, 3.5, 4]) => { zeiten.forEach(v => { const t = ac.currentTime + v;
     [[660, .35], [1650, .12], [2440, .06]].forEach(([fr, lau]) => { const o = ac.createOscillator(), g = ac.createGain();
       o.type = 'sine'; o.frequency.value = fr; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(lau, t + .005); g.gain.exponentialRampToValueAtTime(.0005, t + 1.4);
       o.connect(g).connect(gMaster); o.start(t); o.stop(t + 1.5); }); }); };
@@ -489,11 +511,18 @@ html:not(.js) .steuer{display:none}
   });
   /* Ton ist standardmäßig an (Andreas 08.12.). Browser starten Ton erst nach der ersten Berührung, dem ersten Klick oder Tastendruck. */
   const tonErst = (e) => {
-    if (e.target.closest && e.target.closest('#ton')) return;
+    if (e.target.closest && e.target.closest('#ton, .signal')) return;
     if (tonAn) { if (!ac) tonStart(); if (ac.state !== 'running') ac.resume(); }
     if (ac && ac.state === 'running') ['pointerdown', 'touchend', 'keydown'].forEach(t => removeEventListener(t, tonErst, true));
   };
   ['pointerdown', 'touchend', 'keydown'].forEach(t => addEventListener(t, tonErst, true));
+  /* Signal-Knöpfe auf der Tafel „Die Anschläge am Schacht“ */
+  document.querySelectorAll('.signal').forEach(b => b.addEventListener('click', () => {
+    if (!ac) tonStart(); tonAn = true; ac.resume(); if (typeof tonZeig === 'function') tonZeig();
+    const n = +b.dataset.n; glocke(Array.from({length: n}, (_, k) => k * .5));
+    b.classList.add('klingt'); setTimeout(() => b.classList.remove('klingt'), n * 500 + 600);
+  }));
+
   /* wird von der 3D-Szene in jedem Bild aufgerufen: c = Einfahrt 0…1 */
   window.tonFahrt = (c, dt) => {
     const v = dt > 0 ? Math.abs(c - cAlt) / dt : 0; cAlt = c;
