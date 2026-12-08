@@ -89,6 +89,32 @@ nav.haupt a.knopf{margin-left:8px;padding:10px 16px;color:#1a1a1a}
 .gb-zeichen{align-self:flex-end;font-size:12px;color:#9aa0a6}
 .gb-falle{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 @media(max-width:900px){.gb{grid-template-columns:1fr}.gb-form{position:static;order:-1}}
+.kt{display:grid;grid-template-columns:380px 1fr;gap:40px;align-items:start}
+.kt-info{display:grid;gap:14px}
+.kt-karte{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--linie);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--text);transition:transform .2s,box-shadow .2s}
+.kt-karte:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
+.kt-karte small{display:block;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--grau)}
+.kt-karte b{display:block;font-size:17px;word-break:break-word}
+.kt-karte em{font-style:normal;font-size:14px;color:var(--golddunkel)}
+.kt-ic{flex:0 0 46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--golddunkel));display:grid;place-items:center}
+.kt-ic svg{width:22px;height:22px;fill:#fff}
+.kt-not{border-left:4px solid #b3261e}
+.kt-not .kt-ic{background:#b3261e}
+.kt-mitglied{background:var(--papier);border:2px dashed var(--linie);border-radius:12px;padding:20px;margin-top:6px}
+.kt-mitglied b{font-size:22px}
+.kt-mitglied p{margin:4px 0 14px;color:var(--grau)}
+.kt-form{position:static}
+.kt-zwei{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.kt-anliegen{display:flex;flex-wrap:wrap;gap:8px}
+.kt-anliegen input{position:absolute;opacity:0;pointer-events:none}
+.kt-anliegen span{display:block;font-size:14px;border:1px solid var(--gold);color:var(--gold2);border-radius:20px;padding:7px 16px;cursor:pointer;transition:background .2s}
+.kt-anliegen input:checked+span{background:var(--gold);color:var(--kohle);font-weight:600}
+.kt-anliegen input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
+.kt-danke{display:none;background:#24282d;border:1px solid var(--gold);border-radius:10px;padding:16px 18px}
+.kt-danke b{display:block;color:var(--gold2);font-size:20px;margin-bottom:4px}
+.kt-form.gesendet .kt-danke{display:block;animation:gbrein .5s ease}
+@media(max-width:900px){.kt{grid-template-columns:1fr}.kt-form{order:-1}}
+@media(max-width:560px){.kt-zwei{grid-template-columns:1fr}}
 .seite{display:block}
 html.js .seite{display:none}
 html.js .seite.zeigen{display:block}
@@ -554,28 +580,37 @@ footer a:hover{color:var(--gold2)}
 
 <!-- KONTAKT -->
 <div class="seite" id="kontakt">
-  <div class="seitenkopf"><div class="wrap"><div class="pfad"><a href="#start">Start</a> › Kontakt</div><h1>Kontakt</h1><p>Der einfachste Weg, mit uns in Kontakt zu treten. Wir antworten so schnell wie möglich.</p></div></div>
-  <section class="band"><div class="wrap zwei" style="align-items:start">
-    <form class="formular" data-form="">
-      <div class="feld"><label for="k-vn">Vorname *</label><input id="k-vn" required=""></div>
-      <div class="feld"><label for="k-nn">Nachname *</label><input id="k-nn" required=""></div>
-      <div class="feld"><label for="k-em">E-Mail *</label><input id="k-em" type="email" required=""></div>
-      <div class="feld"><label for="k-tel">Telefon</label><input id="k-tel" type="tel"></div>
-      <div class="feld voll"><label for="k-msg">Nachricht *</label><textarea id="k-msg" required=""></textarea></div>
-      <p class="klein voll" style="margin:0">Ihre Angaben verwenden wir nur für Ihre Anfrage. Mehr dazu in der <a href="#datenschutz">Datenschutzerklärung</a>.</p>
-      <div class="meldung" role="status">Vorschau: Auf der echten Seite wird die Nachricht an den Vorstand gesendet. Vielen Dank!</div>
-      <div><button class="knopf gold" type="button" data-senden="">Nachricht senden</button></div>
-    </form>
-    <div>
-      <table class="tab">
-        <tbody><tr><td>Verein</td><td>Knappenverein Walsum 2003 e.V.</td></tr>
-        <tr><td>Adresse</td><td>Teutonenstr. 11–13<br>47178 Duisburg</td></tr>
-        <tr><td>Telefon / Fax</td><td>0203 4799840</td></tr>
-        <tr><td>E-Mail</td><td>vorstand@walsumer-knappen.de</td></tr>
-        <tr><td>Dringende Fälle</td><td>Rolf Daniel, 0179 2140196</td></tr>
-      </tbody></table>
-      <div class="knoepfe" style="margin-top:22px"><a class="knopf dunkel" href="#mitglied">Mitglied werden</a></div>
+  <div class="seitenkopf" style="--bild:url('img/knappen_haus_tafel_jpg.jpg')"><div class="wrap"><div class="pfad"><a href="#start">Start</a> › Kontakt</div><h1>Schreiben Sie uns</h1><p>Ob Museumsbesuch, Mitgliedschaft oder einfach eine Frage – wir melden uns so schnell wie möglich.</p></div></div>
+  <section class="band"><div class="wrap kt">
+    <div class="kt-info">
+      <a class="kt-karte" href="tel:+492034799840"><span class="kt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"></path></svg></span><span><small>Telefon</small><b>0203 4799840</b></span></a>
+      <a class="kt-karte" href="mailto:vorstand@walsumer-knappen.de"><span class="kt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"></path></svg></span><span><small>E-Mail</small><b>vorstand@walsumer-knappen.de</b></span></a>
+      <a class="kt-karte" href="https://www.google.com/maps/search/?api=1&amp;query=Teutonenstra%C3%9Fe+11%2C+47178+Duisburg" target="_blank" rel="noopener"><span class="kt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"></path></svg></span><span><small>Museum „Knappenheim“</small><b>Teutonenstr. 11–13, 47178 Duisburg</b><em>Route planen →</em></span></a>
+      <a class="kt-karte kt-not" href="tel:+491792140196"><span class="kt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z"></path></svg></span><span><small>Dringende Fälle</small><b>Rolf Daniel · 0179 2140196</b></span></a>
+      <div class="kt-mitglied"><b class="serif">Mitglied werden?</b><p>Den Aufnahmeantrag gibt es zum Herunterladen.</p><a class="knopf gold" href="#mitglied">Zum Aufnahmeantrag</a></div>
     </div>
+    <form class="gb-form kt-form" data-kt="">
+      <h3>Ihre Nachricht</h3>
+      <div class="kt-anliegen" role="radiogroup" aria-label="Worum geht es?">
+        <label><input type="radio" name="kt-anl" value="Museumsbesuch" checked=""><span>Museumsbesuch</span></label>
+        <label><input type="radio" name="kt-anl" value="Mitgliedschaft"><span>Mitgliedschaft</span></label>
+        <label><input type="radio" name="kt-anl" value="Spende"><span>Spende</span></label>
+        <label><input type="radio" name="kt-anl" value="Sonstiges"><span>Sonstiges</span></label>
+      </div>
+      <div class="kt-zwei">
+        <div class="feld"><label for="k-vn">Vorname *</label><input id="k-vn" required="" autocomplete="given-name"></div>
+        <div class="feld"><label for="k-nn">Nachname *</label><input id="k-nn" required="" autocomplete="family-name"></div>
+      </div>
+      <div class="kt-zwei">
+        <div class="feld"><label for="k-em">E-Mail *</label><input id="k-em" type="email" required="" autocomplete="email"></div>
+        <div class="feld"><label for="k-tel">Telefon <small>(freiwillig)</small></label><input id="k-tel" type="tel" autocomplete="tel"></div>
+      </div>
+      <div class="feld"><label for="k-msg">Nachricht *</label><textarea id="k-msg" required="" rows="6" maxlength="2000"></textarea></div>
+      <div class="gb-falle" aria-hidden="true"><label>Bitte leer lassen <input id="k-web" tabindex="-1" autocomplete="off"></label></div>
+      <button class="knopf gold" type="submit">Nachricht senden</button>
+      <div class="kt-danke" role="status" id="ktDanke"><b class="serif">Glück auf und vielen Dank!</b><span>Ihre Nachricht ist beim Vorstand angekommen. Wir melden uns so schnell wie möglich.</span></div>
+      <p class="klein">Ihre Angaben verwenden wir nur für Ihre Anfrage. Mehr dazu in der <a href="#datenschutz">Datenschutzerklärung</a>.</p>
+    </form>
   </div></section>
 </div>
 
@@ -763,6 +798,14 @@ document.addEventListener('keydown', e => { if (!lb.classList.contains('offen'))
     const m = document.getElementById('gbMeldung'); m.style.display = 'block'; setTimeout(() => m.style.display = 'none', 6000);
   });
   zaehle();
+})();
+
+/* Kontakt (Vorschau) */
+(() => {
+  const f = document.querySelector('[data-kt]'); if (!f) return;
+  f.addEventListener('submit', ev => { ev.preventDefault(); if (!f.reportValidity() || document.getElementById('k-web').value) return;
+    f.classList.add('gesendet'); f.querySelectorAll('input:not([type=radio]),textarea').forEach(x => x.value = ''); });
+  f.addEventListener('input', () => f.classList.remove('gesendet'));
 })();
 document.querySelectorAll('[data-form]').forEach(f => f.querySelector('[data-senden]').addEventListener('click', () => { if (f.reportValidity()) f.querySelector('.meldung').style.display = 'block'; }));
 
