@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Knappenverein Walsum//Termine//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2027-12-11-knappenverein-walsum
+DTSTAMP:20261208T195501Z
+DTSTART;TZID=Europe/Berlin:20271211T110000
+DTEND;TZID=Europe/Berlin:20271211T140000
+SUMMARY:Fahrt zum Weihnachtsmarkt – Knappenverein Walsum
+LOCATION:
+DESCRIPTION:Abfahrt 11:00 Uhr · Ziel und nähere Infos folgen – Anmeldung erforderlich. Infos: vorstand@walsumer-knappen.de
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Knappenverein Walsum//Termine//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2027-06-13-knappenverein-walsum
+DTSTAMP:20261208T195501Z
+DTSTART;TZID=Europe/Berlin:20270613T110000
+DTEND;TZID=Europe/Berlin:20270613T140000
+SUMMARY:Sommerfest der Vereine im Driesenbusch – Knappenverein Walsum
+LOCATION:
+DESCRIPTION:ab 11:00 Uhr – Wir sind dabei. Infos: vorstand@walsumer-knappen.de
+END:VEVENT
+END:VCALENDAR

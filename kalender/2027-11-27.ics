@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Knappenverein Walsum//Termine//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2027-11-27-knappenverein-walsum
+DTSTAMP:20261208T195501Z
+DTSTART;TZID=Europe/Berlin:20271127T120000
+DTEND;TZID=Europe/Berlin:20271127T150000
+SUMMARY:Walsumer Weihnachtsmarkt – Knappenverein Walsum
+LOCATION:Kometenplatz
+DESCRIPTION:Kometenplatz · 12:00 Uhr – Wir sind vielleicht dabei. Infos: vorstand@walsumer-knappen.de
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Knappenverein Walsum//Termine//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2027-04-24-knappenverein-walsum
+DTSTAMP:20261208T195501Z
+DTSTART;TZID=Europe/Berlin:20270424T120000
+DTEND;TZID=Europe/Berlin:20270424T180000
+SUMMARY:Walsumer Maifest – Knappenverein Walsum
+LOCATION:Kometenplatz\, Walsum-Aldenrade
+DESCRIPTION:Kometenplatz\, Walsum-Aldenrade · 12:00 – 18:00 Uhr – Für alle. Infos: vorstand@walsumer-knappen.de
+END:VEVENT
+END:VCALENDAR

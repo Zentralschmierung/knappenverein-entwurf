@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Knappenverein Walsum//Termine//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2027-10-09-knappenverein-walsum
+DTSTAMP:20261208T195501Z
+DTSTART;TZID=Europe/Berlin:20271009T180000
+DTEND;TZID=Europe/Berlin:20271009T210000
+SUMMARY:Oktoberfest Knappenverein Walsum – Knappenverein Walsum
+LOCATION:Teutonenstr. 11–13\, 47178 Duisburg
+DESCRIPTION:Teutonenstr. 11–13 · Beginn 18:00 Uhr – Anmeldung erforderlich. Infos: vorstand@walsumer-knappen.de
+END:VEVENT
+END:VCALENDAR

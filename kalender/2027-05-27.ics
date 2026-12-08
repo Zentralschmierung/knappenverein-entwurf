@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Knappenverein Walsum//Termine//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:2027-05-27-knappenverein-walsum
+DTSTAMP:20261208T195501Z
+DTSTART;VALUE=DATE:20270527
+DTEND;VALUE=DATE:20270531
+SUMMARY:Fahrt nach Kiel – Knappenverein Walsum
+LOCATION:
+DESCRIPTION:Mehrtägige Vereinsfahrt – zurzeit ausgebucht. Infos: vorstand@walsumer-knappen.de
+END:VEVENT
+END:VCALENDAR
