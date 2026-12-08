@@ -147,6 +147,21 @@ html.js .schnuppe{animation:schnuppe 1.5s cubic-bezier(.4,.1,.6,1) 3.2s 1 forwar
 @keyframes schnuppe{0%{opacity:0;transform:translate(0,0) rotate(-24deg) scaleX(.3)}12%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translate(-46vw,21vw) rotate(-24deg) scaleX(1)}}
 @media(max-width:640px){.schnuppe{width:110px;top:12vh}@keyframes schnuppe{0%{opacity:0;transform:translate(0,0) rotate(-24deg) scaleX(.3)}12%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translate(-60vw,27vw) rotate(-24deg) scaleX(1)}}}
 @media(prefers-reduced-motion:reduce){html.js .schnuppe{animation:none}}
+/* Vorführmodus (Online-Führung, Bildschirm teilen): ?vorfuehren oder Taste V */
+.vf-hud{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:61;display:none;align-items:center;gap:12px;padding:8px 16px;border-radius:30px;
+  background:rgba(11,12,14,.82);border:1px solid rgba(227,194,90,.45);color:#e8e2cf;font:600 14px/1.2 system-ui,sans-serif;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .6s}
+.vf-hud b{color:var(--gold)}.vf-hud kbd{display:inline-block;min-width:22px;padding:2px 6px;border-radius:5px;border:1px solid #ffffff44;background:#ffffff12;font:600 12px/1.3 system-ui,sans-serif;text-align:center}
+.vf-hud.leise{opacity:.18}.vf-hud.leise:hover{opacity:1}
+html.vorfuehren .vf-hud{display:flex}
+html.vorfuehren #autofahrt,html.vorfuehren .entwurf{display:none}
+html.vorfuehren .tafel{max-width:640px;padding:32px 38px}
+html.vorfuehren .tafel h2{font-size:clamp(34px,3.2vw,50px)}
+html.vorfuehren .tafel p{font-size:20px;line-height:1.55}
+html.vorfuehren .tafel .zahl{font-size:clamp(56px,5.4vw,84px)}
+html.vorfuehren .tafel .kicker{font-size:15px}
+html.vorfuehren .tafel .klein{font-size:15px}
+html.vorfuehren .signal b{font-size:17px}html.vorfuehren .signal span{font-size:15px}
+html.vorfuehren #teufe{transform:translateY(-50%) scale(1.25);transform-origin:left center}
 /* Blick aus dem Förderkorb (Andreas 08.12.: authentischer) */
 .korbblick{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:var(--korb,0)}
 .korbblick::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 42%,rgba(0,0,0,0) 40%,rgba(0,0,0,.78) 100%);z-index:1}
@@ -457,6 +472,7 @@ html:not(.js) .steuer{display:none}
 </section>
 <div class="fuss">Knappenverein Walsum 2003 e.V. · Teutonenstr. 11–13 · 47178 Duisburg · <a href="https://www.facebook.com/knappenverein.walsum" target="_blank" rel="noopener" data-fb>Facebook</a> · <a href="verein.html#impressum">Impressum</a> · <a href="verein.html#datenschutz">Datenschutz</a></div>
 <div class="entwurf">ENTWURF</div>
+<div class="vf-hud" id="vfHud" aria-live="polite"><span>Vorführmodus</span><b id="vfNr">1 / 1</b><span id="vfName"></span><span><kbd>←</kbd> <kbd>→</kbd> <kbd>Leertaste</kbd> · <kbd>V</kbd> aus</span></div>
 <div class="schnuppe" id="schnuppe" aria-hidden="true"></div>
 <div class="korbblick" aria-hidden="true"><div class="gitter l"></div><div class="gitter r"></div><div class="kumpel k1"><svg viewBox="0 0 200 160" aria-hidden="true"><path d="M0 160C10 112 48 102 70 97C60 87 56 73 58 61C42 59 38 51 46 46C52 22 76 10 100 10S148 22 154 46C162 51 158 59 142 61C144 73 140 87 130 97C152 102 190 112 200 160Z"/></svg></div><div class="kumpel k2"><svg viewBox="0 0 200 160" aria-hidden="true"><path d="M0 160C10 112 48 102 70 97C60 87 56 73 58 61C42 59 38 51 46 46C52 22 76 10 100 10S148 22 154 46C162 51 158 59 142 61C144 73 140 87 130 97C152 102 190 112 200 160Z"/></svg></div></div>
 <div class="steuer"><button id="autofahrt" class="autofahrt" type="button">❚❚  Fahrt anhalten</button><button id="vollbild" class="autofahrt vollbild" type="button" aria-label="Vollbild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Vollbild</span></button><button id="ton" class="autofahrt ton" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="welle" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Ton an</span></button></div>
@@ -514,6 +530,47 @@ html:not(.js) .steuer{display:none}
     requestAnimationFrame(fahrt);
   };
   zeigKnopf(); requestAnimationFrame(fahrt);
+  window.vfAutoAus = () => { an = false; zeigKnopf(); };
+
+
+  /* Vorführmodus (Andreas 08.12.): für Online-Führungen per Bildschirm-Teilen.
+     Aufruf mit ?vorfuehren (oder Taste V). Keine Automatik; → / Leertaste / Bild↓ = nächste Station, ← / Bild↑ = zurück,
+     Pos1 = Anfang, Ende = Ausfahrt. Präsentations-Klicker senden Bild↑/↓ und funktionieren damit auch. */
+  const vfHud = document.getElementById('vfHud'), vfNr = document.getElementById('vfNr'), vfName = document.getElementById('vfName');
+  let vfAn = false, vfLauf = null, vfLeise = 0;
+  const stationen = () => [...document.querySelectorAll('main > .schritt'), ...document.querySelectorAll('#untertage, #zahlen, #bilder, #termine, .ausfahrt')];
+  const stationY = el => { const zentriert = el.classList.contains('schritt') && !el.classList.contains('held');
+    const y = zentriert ? el.offsetTop + el.offsetHeight / 2 - innerHeight / 2 : el.offsetTop - (el.classList.contains('held') ? el.offsetTop : 0);
+    return Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, Math.round(y))); };
+  const stationName = el => { const k = el.querySelector('.tafel .kicker, .kicker, h1, h2'); return k ? k.textContent.trim().slice(0, 40) : ''; };
+  const vfZeig = () => { const st = stationen(); let i = 0, best = 1e9;
+    st.forEach((el, k) => { const d = Math.abs(stationY(el) - scrollY); if (d < best) { best = d; i = k; } });
+    vfNr.textContent = (i + 1) + ' / ' + st.length; vfName.textContent = stationName(st[i]);
+    vfHud.classList.remove('leise'); clearTimeout(vfLeise); vfLeise = setTimeout(() => vfHud.classList.add('leise'), 3500); };
+  const vfFahr = ziel => {                      // gleichmäßige, ruhige Fahrt zur Station (wie der Korb)
+    cancelAnimationFrame(vfLauf); const von = scrollY, weg = ziel - von; if (Math.abs(weg) < 2) { vfZeig(); return; }
+    const dauer = Math.min(6000, Math.max(1400, 1100 + Math.abs(weg) * .9)), t0 = performance.now();
+    const schritt = t => { const p = Math.min(1, (t - t0) / dauer), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      window.scrollTo(0, von + weg * e); if (p < 1) vfLauf = requestAnimationFrame(schritt); else vfZeig(); };
+    vfLauf = requestAnimationFrame(schritt); };
+  const vfGeh = r => { const ys = stationen().map(stationY), y = scrollY;
+    let ziel;
+    if (r > 0) ziel = ys.find(v => v > y + 8); else ziel = [...ys].reverse().find(v => v < y - 8);
+    if (ziel === undefined) ziel = r > 0 ? ys[ys.length - 1] : 0;
+    vfFahr(ziel); };
+  const vfSetz = an => { vfAn = an; document.documentElement.classList.toggle('vorfuehren', an);
+    if (an) { window.vfAutoAus && window.vfAutoAus(); vfZeig(); } else cancelAnimationFrame(vfLauf); };
+  addEventListener('keydown', e => {
+    if ((e.target.closest && e.target.closest('input, textarea, select')) || document.getElementById('lb').classList.contains('offen')) return;
+    if (e.key === 'v' || e.key === 'V') { vfSetz(!vfAn); return; }
+    if (!vfAn) return;
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); vfGeh(1); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); vfGeh(-1); }
+    else if (e.key === 'Home') { e.preventDefault(); vfFahr(0); }
+    else if (e.key === 'End') { e.preventDefault(); const st = stationen(); vfFahr(stationY(st[st.length - 1])); }
+  });
+  addEventListener('wheel', () => { if (vfAn) cancelAnimationFrame(vfLauf); }, {passive:true});
+  if (/[?&]vorfuehren\b/.test(location.search)) addEventListener('load', () => vfSetz(true));
 
   /* Ton zur Einfahrt (Andreas 08.12.) – im Browser erzeugt (Web Audio), keine Tondatei.
      Grollen + Seilsummen + Rattern je nach Fahrtempo; beim Losfahren die Schachtglocke. Nur nach Klick auf „Ton an“. */
