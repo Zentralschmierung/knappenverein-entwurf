@@ -40,7 +40,7 @@ html.drei #himmel::after{display:none}
 #teufe .wert{align-self:center;font-family:Georgia,serif}
 #teufe .wert b{display:block;font-size:44px;font-weight:normal;line-height:1;color:var(--gold2);font-variant-numeric:tabular-nums}
 #teufe .wert span{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#b9bec4}
-@media(max-width:640px){#teufe{left:12px}#teufe .wert b{font-size:30px}#teufe .skala{height:30vh}}
+@media(max-width:900px){#teufe{left:50%;top:76px;transform:translateX(-50%);background:rgba(11,12,14,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid #ffffff22;border-radius:22px;padding:6px 16px}#teufe .skala{display:none}#teufe .wert b{font-size:24px;display:inline}#teufe .wert span{margin-left:8px;font-size:11px}.schritt{padding-top:140px}}
 
 /* Inhalt */
 main{position:relative;z-index:5}
@@ -55,7 +55,7 @@ main{position:relative;z-index:5}
 .tafel .kicker{color:var(--gold2);letter-spacing:4px;font-size:12px;text-transform:uppercase;font-weight:700;margin-bottom:10px}
 .tafel h2{font-family:Georgia,serif;font-weight:normal;font-size:clamp(28px,3.4vw,40px);line-height:1.12;margin-bottom:12px}
 .tafel p{color:#d0d4d8;font-size:17px;line-height:1.6}
-.tafel .zahl{font-family:Georgia,serif;font-size:58px;line-height:1;color:var(--gold2);margin:6px 0 4px}
+.tafel .zahl{white-space:nowrap;font-family:Georgia,serif;font-size:clamp(40px,11vw,58px);line-height:1;color:var(--gold2);margin:6px 0 4px}
 html.js .tafel{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
 html.js .tafel.da{opacity:1;transform:none}
 
@@ -133,6 +133,9 @@ html.js .tafel.da{opacity:1;transform:none}
 .knopf.rand{border-color:#ffffff88;color:#fff}
 .knopf.rand:hover{border-color:#fff}
 .fuss{position:relative;z-index:6;background:#070708;color:#7d8288;text-align:center;font-size:13px;padding:22px}
+.autofahrt{position:fixed;left:14px;bottom:14px;z-index:60;background:rgba(11,12,14,.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;border:1px solid var(--gold);border-radius:22px;padding:9px 16px;font:600 13px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:.5px;cursor:pointer}
+.autofahrt.aus{background:var(--gold);color:#111}
+html:not(.js) .autofahrt{display:none}
 .entwurf{position:fixed;right:12px;bottom:12px;z-index:60;background:#c9a227;color:#111;font:700 12px/1 system-ui,sans-serif;padding:7px 12px;border-radius:3px;letter-spacing:1px}
 @media(prefers-reduced-motion:reduce){html.js .tafel{opacity:1;transform:none}.runter i::after{animation:none}}
 </style>
@@ -177,29 +180,96 @@ html.js .tafel.da{opacity:1;transform:none}
     </div>
   </section>
 
-  <section class="schritt rechts">
+  <section class="schritt rechts abwaerts">
     <div class="tafel">
       <div class="kicker">Die Seilscheiben drehen sich</div>
       <h2>Jetzt geht es abwärts.</h2>
-      <p>Der Förderkorb bringt die Kumpel in die Tiefe – schneller als jeder Aufzug. Achte links auf den Teufenmesser.</p>
+      <p>Der Förderkorb bringt die Kumpel in die Tiefe – schneller als jeder Aufzug. Links zählt der Teufenmesser mit.</p>
     </div>
   </section>
 
   <section class="schritt">
     <div class="tafel">
-      <div class="kicker">1936</div>
-      <div class="zahl">833 m</div>
-      <h2>Erste Teufe von Schacht 1</h2>
-      <p>Im selben Jahr wird ein 1.600 m langer Stichkanal zum Rhein fertig – der heutige Nordhafen Walsum. Schiffe mit 5.000 Tonnen holen hier die Kohle ab.</p>
+      <div class="kicker">Glück auf!</div>
+      <h2>Der Gruß der Bergleute</h2>
+      <p>„Glück auf“ wünschten sich die Bergleute: dass sich ihnen ein ergiebiger Gang auftut – und dass alle gesund wieder ausfahren. Bis heute grüßen wir so.</p>
     </div>
   </section>
 
   <section class="schritt rechts">
     <div class="tafel">
+      <div class="kicker">1953 und 1956</div>
+      <h2>Zwei Türme, zwei Namen</h2>
+      <p>Schacht 2 erhält 1953 ein baugleiches Fördergerüst. 1956 bekommen die Schächte ihre Namen: „Franz Lenze“ und „Wilhelm Roelen“ – nach langjährigen Bergwerksdirektoren.</p>
+    </div>
+  </section>
+
+  <section class="schritt">
+    <div class="tafel">
+      <div class="kicker">1960</div>
+      <div class="zahl">6.814</div>
+      <h2>Bergleute auf einer Zeche</h2>
+      <p>So viele Menschen arbeiten nie wieder auf dem Bergwerk Walsum. Kumpel unterschiedlichster Herkunft fahren gemeinsam ein – und wachsen in Walsum zusammen.</p>
+    </div>
+  </section>
+
+  <section class="schritt rechts">
+    <div class="tafel">
+      <div class="kicker">Es wird warm</div>
+      <h2>Je tiefer, desto heißer</h2>
+      <p>Mit jeden hundert Metern Teufe steigt die Temperatur im Gebirge um rund drei Grad. Ohne Wetterführung – frische Luft von über Tage – wäre die Arbeit vor Kohle nicht möglich.</p>
+    </div>
+  </section>
+
+  <section class="schritt">
+    <div class="tafel">
+      <div class="kicker">1968</div>
+      <h2>Teil der Ruhrkohle AG</h2>
+      <p>Die Walsum Bergbau AG, hervorgegangen aus der Thyssen-Gründung von 1927, geht in der neu gegründeten Ruhrkohle AG auf.</p>
+    </div>
+  </section>
+
+  <section class="schritt rechts">
+    <div class="tafel">
+      <div class="kicker">1982</div>
+      <div class="zahl">3,39 Mio. t</div>
+      <h2>Rekordjahr</h2>
+      <p>Mit 4.606 Bergleuten fördert Walsum 3.388.866 Tonnen Steinkohle – so viel wie nie zuvor in einem Jahr.</p>
+    </div>
+  </section>
+
+  <section class="schritt">
+    <div class="tafel">
+      <div class="kicker">2002</div>
+      <div class="zahl">5,5 m</div>
+      <h2>Kohle unter dem Rhein</h2>
+      <p>Die Bezirksregierung genehmigt den Abbau unter dem Rhein. Der Boden darf sich dabei um bis zu 5,5 Meter senken – die Stadt Voerde klagt dagegen.</p>
+    </div>
+  </section>
+
+  <section class="schritt rechts">
+    <div class="tafel">
+      <div class="kicker">1936</div>
+      <div class="zahl">833 m</div>
+      <h2>Erste Teufe von Schacht 1</h2>
+      <p>Im selben Jahr beginnt die regelmäßige Förderung, und ein 1.600 m langer Stichkanal zum Rhein wird fertig – der heutige Nordhafen Walsum. Schiffe mit 5.000 Tonnen holen hier die Kohle ab.</p>
+    </div>
+  </section>
+
+  <section class="schritt">
+    <div class="tafel">
       <div class="kicker">1966</div>
       <div class="zahl">913 m</div>
       <h2>Die 5. Sohle</h2>
-      <p>Immer tiefer geht es zur Kohle. Später wird sogar unter dem Rhein abgebaut – der Boden senkt sich dabei um bis zu 5,5 Meter.</p>
+      <p>Im Blindschacht wird die 5. Sohle bei 913 Metern angesetzt. Hier unten, fast einen Kilometer unter Walsum, wird die Kohle abgebaut.</p>
+    </div>
+  </section>
+
+  <section class="schritt rechts">
+    <div class="tafel">
+      <div class="kicker">Bis heute</div>
+      <h2>Das Wasser muss raus</h2>
+      <p>Auch nach dem Ende pumpen Tauchpumpen in Schacht 2 das Grubenwasser ab – eine Aufgabe für immer. Der Förderturm von Schacht 1 steht unter Denkmalschutz und gehört zur Route der Industriekultur.</p>
     </div>
   </section>
 </main>
@@ -293,10 +363,12 @@ html.js .tafel.da{opacity:1;transform:none}
     <a class="knopf gold" href="verein.html#besuch">Museumsbesuch anmelden</a>
     <a class="knopf rand" href="verein.html#termine">Termine 2027</a>
     <a class="knopf rand" href="verein.html">Zur Startseite</a>
+    <a class="knopf rand" href="https://www.facebook.com/search/top?q=Knappenverein%20Walsum" target="_blank" rel="noopener" data-fb><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path fill="currentColor" d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg>Auf Facebook folgen</a>
   </div>
 </section>
-<div class="fuss">Knappenverein Walsum 2003 e.V. · Teutonenstr. 11–13 · 47178 Duisburg · <a href="verein.html#impressum">Impressum</a></div>
+<div class="fuss">Knappenverein Walsum 2003 e.V. · Teutonenstr. 11–13 · 47178 Duisburg · <a href="https://www.facebook.com/search/top?q=Knappenverein%20Walsum" target="_blank" rel="noopener" data-fb>Facebook</a> · <a href="verein.html#impressum">Impressum</a></div>
 <div class="entwurf">ENTWURF</div>
+<button id="autofahrt" class="autofahrt" type="button">❚❚  Fahrt anhalten</button>
 
 <script>
 /* Tafeln einblenden, Grubenlampe, Zähler – ohne 3D-Bibliothek */
@@ -328,6 +400,29 @@ html.js .tafel.da{opacity:1;transform:none}
     });
   }), {threshold:.4});
   zio.observe(document.getElementById('zahlen'));
+
+  /* Automatische Fahrt (Andreas 08.12.): läuft langsam von selbst, eigenes Scrollen/Wischen ist schneller.
+     Nach eigenem Scrollen läuft die Fahrt nach 4 s Pause von selbst weiter. Knopf unten links schaltet sie an/aus. */
+  const knopf = document.getElementById('autofahrt');
+  const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let an = !ruhig, pause = performance.now() + 2500, posY = scrollY, letzt = performance.now();
+  const dauer = 130; // Sekunden für die ganze Einfahrt (14 Tafeln)
+  const tempo = () => { const m = document.querySelector('main'); return Math.max(40, (m.offsetTop + m.offsetHeight - innerHeight) / dauer); };
+  const zeigKnopf = () => { knopf.textContent = an ? '❚❚  Fahrt anhalten' : '▶  Automatisch einfahren'; knopf.classList.toggle('aus', !an); };
+  const selbst = () => { pause = performance.now() + 4000; };
+  ['wheel', 'touchstart', 'touchmove', 'keydown', 'mousedown'].forEach(ev => addEventListener(ev, e => { if (e.target === knopf) return; selbst(); }, {passive:true}));
+  knopf.addEventListener('click', () => { an = !an; pause = performance.now() + (an ? 300 : 0); zeigKnopf(); });
+  const fahrt = t => {
+    const dt = Math.min(.1, (t - letzt) / 1000); letzt = t;
+    const ende = document.documentElement.scrollHeight - innerHeight - 2;
+    if (an && t > pause && !document.getElementById('lb').classList.contains('offen')) {
+      if (Math.abs(scrollY - posY) > 3) posY = scrollY;          // nach eigenem Scrollen dort weitermachen
+      if (posY < ende) { posY = Math.min(ende, posY + tempo() * dt); window.scrollTo(0, posY); }
+      else { an = false; zeigKnopf(); }
+    } else posY = scrollY;
+    requestAnimationFrame(fahrt);
+  };
+  zeigKnopf(); requestAnimationFrame(fahrt);
 
   document.querySelectorAll('.tk[data-datum]').forEach(k => { if (new Date(k.dataset.datum + 'T23:59') < new Date()) k.classList.add('vorbei'); });
   /* Bildansicht */
@@ -468,10 +563,12 @@ const MAXT = 913;
 let p = 0, pGlatt = 0, uhr = new THREE.Clock(), dreh = 0;
 const camPos = new THREE.Vector3(), camZiel = new THREE.Vector3(), blick = new THREE.Vector3(0, 40, 0);
 const glatt = (a, b, t) => { t = Math.min(1, Math.max(0, (t - a) / (b - a))); return t * t * (3 - 2 * t); };
-const lese = () => { const main = document.querySelector('main'); const max = main.offsetTop + main.offsetHeight - innerHeight; p = Math.min(1, Math.max(0, scrollY / Math.max(1, max))); };
+let sAb = .45;
+const lese = () => { const main = document.querySelector('main'); const max = main.offsetTop + main.offsetHeight - innerHeight; p = Math.min(1, Math.max(0, scrollY / Math.max(1, max)));
+  const ab = document.querySelector('.abwaerts'); if (ab) sAb = Math.min(.6, Math.max(.2, (ab.offsetTop - innerHeight * .5) / Math.max(1, max))); };
 addEventListener('scroll', lese, {passive:true});
 const groesse = () => { renderer.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); };
-addEventListener('resize', groesse); groesse(); lese();
+addEventListener('resize', () => { groesse(); lese(); }); groesse(); lese(); addEventListener('load', lese);
 
 function bild() {
   const dt = Math.min(.05, uhr.getDelta()); const t = uhr.elapsedTime;
@@ -479,7 +576,7 @@ function bild() {
   const q = pGlatt;
   const schmal = innerWidth < 700 ? 1.35 : 1;
   /* Phase A 0–.30: Turm dreht sich (Kamera kreist), Phase B .30–.45: hoch zur Seilscheibe, Phase C .45–1: Einfahrt */
-  const a = glatt(0, .30, q), b = glatt(.30, .45, q), c = glatt(.45, 1, q);
+  const a = glatt(0, sAb - .08, q), b = glatt(sAb - .08, sAb, q), c = glatt(sAb, 1, q); // Einfahrt beginnt bei der Tafel 'Jetzt geht es abwärts'
   dreh += dt * (0.12 + a * .25) * (1 - b);
   const winkel = dreh + a * 1.6;
   const r = (110 - a * 40) * schmal * (1 - b) + 26 * schmal * b;
