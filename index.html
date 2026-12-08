@@ -147,6 +147,7 @@ html.js .schnuppe{animation:schnuppe 1.5s cubic-bezier(.4,.1,.6,1) 3.2s 1 forwar
 @keyframes schnuppe{0%{opacity:0;transform:translate(0,0) rotate(-24deg) scaleX(.3)}12%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translate(-46vw,21vw) rotate(-24deg) scaleX(1)}}
 @media(max-width:640px){.schnuppe{width:110px;top:12vh}@keyframes schnuppe{0%{opacity:0;transform:translate(0,0) rotate(-24deg) scaleX(.3)}12%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translate(-60vw,27vw) rotate(-24deg) scaleX(1)}}}
 @media(prefers-reduced-motion:reduce){html.js .schnuppe{animation:none}}
+.tafel p+p{margin-top:8px}.tafel .klein{font-size:12px;opacity:.6;margin-top:10px}
 .steuer{position:fixed;left:14px;bottom:14px;z-index:60;display:flex;gap:8px}
 .autofahrt{background:rgba(11,12,14,.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;border:1px solid var(--gold);border-radius:22px;padding:9px 16px;font:600 13px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:.5px;cursor:pointer}
 .autofahrt.aus{background:var(--gold);color:#111}
@@ -210,13 +211,24 @@ html:not(.js) .steuer{display:none}
 
   <section class="schritt">
     <div class="tafel">
+      <div class="kicker">Tempo im Schacht</div>
+      <div class="zahl">bis 20 m/s</div>
+      <h2>Kohle schnell, Kumpel sanfter</h2>
+      <p><b>Mit Menschen</b> (Seilfahrt) fuhr der Korb im Ruhrbergbau meist mit rund 8 bis 12 m/s – etwa 30 bis 40 km/h. Bis zur 5. Sohle dauerte die Fahrt so rund zwei Minuten.</p>
+      <p><b>Mit Kohle</b> ging es mehr als doppelt so schnell: Die Gefäßförderung – in Walsum seit 1966 in Schacht 2 – zog die Kohle mit bis zu rund 20 m/s, über 70 km/h, nach oben.</p>
+      <p class="klein">Übliche Werte im Ruhrbergbau; die genauen Walsumer Fahrgeschwindigkeiten sind nicht überliefert.</p>
+    </div>
+  </section>
+
+  <section class="schritt rechts">
+    <div class="tafel">
       <div class="kicker">Glück auf!</div>
       <h2>Der Gruß der Bergleute</h2>
       <p>„Glück auf“ wünschten sich die Bergleute: dass sich ihnen ein ergiebiger Gang auftut – und dass alle gesund wieder ausfahren. Bis heute grüßen wir so.</p>
     </div>
   </section>
 
-  <section class="schritt rechts">
+  <section class="schritt">
     <div class="tafel">
       <div class="kicker">1953 und 1956</div>
       <h2>Zwei Türme, zwei Namen</h2>
@@ -224,7 +236,7 @@ html:not(.js) .steuer{display:none}
     </div>
   </section>
 
-  <section class="schritt">
+  <section class="schritt rechts">
     <div class="tafel">
       <div class="kicker">1960</div>
       <div class="zahl">6.814</div>
@@ -233,7 +245,7 @@ html:not(.js) .steuer{display:none}
     </div>
   </section>
 
-  <section class="schritt rechts">
+  <section class="schritt">
     <div class="tafel">
       <div class="kicker">Es wird warm</div>
       <h2>Je tiefer, desto heißer</h2>
@@ -241,7 +253,7 @@ html:not(.js) .steuer{display:none}
     </div>
   </section>
 
-  <section class="schritt">
+  <section class="schritt rechts">
     <div class="tafel">
       <div class="kicker">1968</div>
       <h2>Teil der Ruhrkohle AG</h2>
@@ -249,7 +261,7 @@ html:not(.js) .steuer{display:none}
     </div>
   </section>
 
-  <section class="schritt rechts">
+  <section class="schritt">
     <div class="tafel">
       <div class="kicker">1982</div>
       <div class="zahl">3,39 Mio. t</div>
@@ -258,7 +270,7 @@ html:not(.js) .steuer{display:none}
     </div>
   </section>
 
-  <section class="schritt">
+  <section class="schritt rechts">
     <div class="tafel">
       <div class="kicker">2002</div>
       <div class="zahl">5,5 m</div>
@@ -267,7 +279,7 @@ html:not(.js) .steuer{display:none}
     </div>
   </section>
 
-  <section class="schritt rechts">
+  <section class="schritt">
     <div class="tafel">
       <div class="kicker">1936</div>
       <div class="zahl">833 m</div>
@@ -276,7 +288,7 @@ html:not(.js) .steuer{display:none}
     </div>
   </section>
 
-  <section class="schritt">
+  <section class="schritt rechts">
     <div class="tafel">
       <div class="kicker">1966</div>
       <div class="zahl">913 m</div>
@@ -285,7 +297,7 @@ html:not(.js) .steuer{display:none}
     </div>
   </section>
 
-  <section class="schritt rechts">
+  <section class="schritt">
     <div class="tafel">
       <div class="kicker">Bis heute</div>
       <h2>Das Wasser muss raus</h2>
@@ -448,7 +460,7 @@ html:not(.js) .steuer{display:none}
   /* Ton zur Einfahrt (Andreas 08.12.) – im Browser erzeugt (Web Audio), keine Tondatei.
      Grollen + Seilsummen + Rattern je nach Fahrtempo; beim Losfahren die Schachtglocke. Nur nach Klick auf „Ton an“. */
   const tonK = document.getElementById('ton');
-  let ac = null, gGroll, gSumm, fSumm, oSumm, gMaster, letzteRatter = 0, glockeGespielt = false, tonAn = false, cAlt = 0;
+  let ac = null, gGroll, gSumm, fSumm, oSumm, gMaster, letzteRatter = 0, glockeGespielt = false, tonAn = true, cAlt = 0;
   const rauschen = (sek, braun) => { const b = ac.createBuffer(1, ac.sampleRate * sek, ac.sampleRate), d = b.getChannelData(0); let l = 0;
     for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; if (braun) { l = (l + .02 * w) / 1.02; d[i] = l * 3.5; } else d[i] = w; } return b; };
   const tonStart = () => {
@@ -469,10 +481,19 @@ html:not(.js) .steuer{display:none}
     [[660, .35], [1650, .12], [2440, .06]].forEach(([fr, lau]) => { const o = ac.createOscillator(), g = ac.createGain();
       o.type = 'sine'; o.frequency.value = fr; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(lau, t + .005); g.gain.exponentialRampToValueAtTime(.0005, t + 1.4);
       o.connect(g).connect(gMaster); o.start(t); o.stop(t + 1.5); }); }); };
+  const tonZeig = () => { tonK.classList.toggle('an', tonAn); tonK.setAttribute('aria-pressed', tonAn); tonK.querySelector('span').textContent = tonAn ? 'Ton aus' : 'Ton an'; };
+  tonZeig();
   tonK.addEventListener('click', () => {
     tonAn = !tonAn; if (tonAn && !ac) tonStart(); if (ac) (tonAn ? ac.resume() : ac.suspend());
-    tonK.classList.toggle('an', tonAn); tonK.setAttribute('aria-pressed', tonAn); tonK.querySelector('span').textContent = tonAn ? 'Ton aus' : 'Ton an';
+    tonZeig();
   });
+  /* Ton ist standardmäßig an (Andreas 08.12.). Browser starten Ton erst nach der ersten Berührung, dem ersten Klick oder Tastendruck. */
+  const tonErst = (e) => {
+    if (e.target.closest && e.target.closest('#ton')) return;
+    if (tonAn) { if (!ac) tonStart(); if (ac.state !== 'running') ac.resume(); }
+    if (ac && ac.state === 'running') ['pointerdown', 'touchend', 'keydown'].forEach(t => removeEventListener(t, tonErst, true));
+  };
+  ['pointerdown', 'touchend', 'keydown'].forEach(t => addEventListener(t, tonErst, true));
   /* wird von der 3D-Szene in jedem Bild aufgerufen: c = Einfahrt 0…1 */
   window.tonFahrt = (c, dt) => {
     const v = dt > 0 ? Math.abs(c - cAlt) / dt : 0; cAlt = c;
