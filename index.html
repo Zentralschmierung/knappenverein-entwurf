@@ -57,7 +57,7 @@ html:not(.js){scroll-padding-top:130px}
 .buehne h1 em{color:var(--gold2);font-style:normal}
 .unter{font-size:19px;color:#dde1e5;max-width:640px;margin:20px 0 32px}
 .knoepfe{display:flex;gap:14px;flex-wrap:wrap}
-/* Andreas 08.12.: Kopfbild-Text mittig, damit die beiden Foerdertuerme links/rechts frei stehen */
+/* Andreas 08.12.: Kopfbild-Text mittig, damit die beiden Fördertürme links/rechts frei stehen */
 .buehne .wrap{text-align:center}
 .buehne h1{max-width:700px;margin:0 auto}
 .buehne .unter{max-width:560px;margin:20px auto 32px}
@@ -149,6 +149,7 @@ form.formular{background:#fff;border:1px solid var(--linie);border-radius:8px;pa
 .partner a:hover{border-color:var(--gold)}
 .partner img{max-height:100px;width:auto;object-fit:contain}
 .partner span{font-size:15px;font-weight:600;color:#33363a}
+.partner .bst{font:800 64px/1 'Segoe UI',Arial,sans-serif;color:#c8102e;letter-spacing:2px}.partner small{font-weight:400;color:#6b7076;font-size:13px}
 .gedenken{background:#1d1f22;color:#e9ebee;border-radius:8px;padding:22px 26px;display:flex;gap:18px;align-items:center}
 .gedenken .kreuz{font-size:30px;color:var(--gold2)}
 .spende{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;align-items:start}
@@ -464,8 +465,12 @@ footer a:hover{color:var(--gold2)}
 
 <!-- PARTNER -->
 <div class="seite" id="partner">
-  <div class="seitenkopf"><div class="wrap"><div class="pfad"><a href="#start">Start</a> › Partner</div><h1>Befreundete Vereine und Institutionen</h1><p>Mit ihnen sind wir in Walsum und darüber hinaus verbunden.</p></div></div>
-  <section class="band"><div class="wrap"><div class="partner" id="partner"></div></div></section>
+  <div class="seitenkopf"><div class="wrap"><div class="pfad"><a href="#start">Start</a> › Partner</div><h1>Partner und Unterstützer</h1><p>Mit ihnen sind wir in Walsum und darüber hinaus verbunden.</p></div></div>
+  <section class="band" style="padding-bottom:0"><div class="wrap"><h2 style="margin-bottom:20px">Unterstützende Firmen</h2><div class="partner firmen">
+    <a href="https://www.whfischer.de" target="_blank" rel="noopener"><img width="600" height="261" src="img/whfischer_logo.png" alt="W. H. Fischer Zentralschmiertechnik GmbH"><span>W. H. Fischer Zentralschmiertechnik GmbH</span></a>
+    <a href="https://bst-wandelt.com" target="_blank" rel="noopener"><b class="bst">BST</b><span>BST-Wandelt GmbH<br><small>Brandschutz · Sicherheitstechnik</small></span></a>
+  </div></div></section>
+  <section class="band"><div class="wrap"><h2 style="margin-bottom:20px">Befreundete Vereine und Institutionen</h2><div class="partner" id="partnerliste"><a href="#partner"><img width="234" height="60" src="img/knappen_knapppenverein_lohberg_jpg.jpg" alt=""><span>Knappenverein Dinslaken-Lohberg 1890 e.V.</span></a><a href="https://knappen-nrw.de/" target="_blank" rel="noopener"><img width="158" height="127" src="img/knappen_wappen_landesverband_1_jpg.jpg" alt=""><span>Landesverband der Knappenvereine NRW</span></a><a href="https://kkg-wehofen.com/" target="_blank" rel="noopener"><img width="260" height="302" src="img/knappen_kkg_wehofen_1_png.jpg" alt=""><span>KKG Wehofen 1972</span></a><a href="https://www.kg-gruen-weiss.de" target="_blank" rel="noopener"><img width="600" height="80" src="img/knappen_gruen_weiss_walsum_png.png" alt=""><span>KG Grün-Weiss Walsum e.V.</span></a><a href="https://walsumer-karneval.de" target="_blank" rel="noopener"><img width="166" height="239" src="img/knappen_rotweiss_logo_ii_png.png" alt=""><span>Walsumer Karneval</span></a><a href="http://www.schwimmverein-walsum.de/" target="_blank" rel="noopener"><img width="207" height="258" src="img/knappen_logo_png.jpg" alt=""><span>1. Schwimmverein Walsum 1959 e.V.</span></a><a href="https://igbce.de/igbce/vor-ort/in-der-region/landesbezirke-und-bezirke/bezirk-niederrhein" target="_blank" rel="noopener"><img width="600" height="66" src="img/knappen_igbce_bez_duisburg_gif.png" alt=""><span>IG BCE Bezirk Niederrhein</span></a><a href="http://www.bst-wandelt.de" target="_blank" rel="noopener"><img width="151" height="149" src="img/knappen_links_1_gif.png" alt=""><span>BST</span></a></div></div></section>
 </div>
 
 <!-- IMPRESSUM -->
@@ -547,7 +552,7 @@ if (leer('alleTermine')) document.getElementById('alleTermine').innerHTML =TERMI
 const kommend = TERMINE.filter(x => datum(x.d) >= heute);
 if (leer('naechste')) document.getElementById('naechste').innerHTML =(kommend.length ? kommend : TERMINE).slice(0,3).map(terminZeile).join('');
 if (leer('vorstandtab')) document.getElementById('vorstandtab').innerHTML =VORSTAND.map(([f,n]) => `<tr><td>${esc(f)}</td><td><b>${esc(n)}</b></td></tr>`).join('');
-if (leer('partner')) document.getElementById('partner').innerHTML =PARTNER.map(([b,n,u]) => `<a ${u ? `href="${esc(u)}" target="_blank" rel="noopener"` : 'href="#partner"'}><img src="${I + b}" alt=""><span>${esc(n)}</span></a>`).join('');
+if (leer('partnerliste')) document.getElementById('partnerliste').innerHTML =PARTNER.map(([b,n,u]) => `<a ${u ? `href="${esc(u)}" target="_blank" rel="noopener"` : 'href="#partner"'}><img src="${I + b}" alt=""><span>${esc(n)}</span></a>`).join('');
 document.querySelectorAll('[data-galerie]').forEach(el => {
   const k = el.dataset.galerie; if (el.children.length) return;
   el.innerHTML = GAL[k].map((f, i) => `<button data-g="${k}" data-i="${i}" aria-label="Bild ${i+1} vergrößern"><img src="${I + f}.jpg" alt=""></button>`).join('');
