@@ -50,8 +50,8 @@ main{position:relative;z-index:5}
 .schritt.mitte{justify-content:center;text-align:center}
 .held{align-items:flex-start;padding-top:96px}
 /* Andreas 08.12.: Schriftzug läuft langsam von unten hoch, bis „Glück auf“ ganz oben steht */
-html.js .held .titel{animation:abspann 12s cubic-bezier(.3,.2,.4,1) .4s both}
-@keyframes abspann{0%{transform:translateY(105vh)}100%{transform:none}}
+html.js .held .titel{animation:abspann 11s cubic-bezier(.12,.35,.35,1) 0s both}
+@keyframes abspann{0%{transform:translateY(calc(100vh - 100px))}100%{transform:none}}
 @media(max-width:900px){.schritt.held{padding-top:86px}}
 @media(prefers-reduced-motion:reduce){html.js .held .titel{animation:none}}
 .held .titel{position:relative}

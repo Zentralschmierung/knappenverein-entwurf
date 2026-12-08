@@ -140,9 +140,9 @@ html:not(.js){scroll-padding-top:130px}
 .buehne{align-items:flex-start}
 .buehne .wrap{padding-top:64px}
 html.js .buehne .wrap>*{animation:none}
-html.js .buehne .wrap{animation:abspann 12s cubic-bezier(.3,.2,.4,1) .4s both}
-@keyframes abspann{0%{transform:translateY(105vh)}100%{transform:none}}
-@media(max-width:640px){.buehne .wrap{padding-top:0}html.js .buehne .wrap{animation-name:abspannklein}@keyframes abspannklein{0%{transform:translateY(105vh)}100%{transform:none}}}
+html.js .buehne .wrap{animation:abspann 11s cubic-bezier(.12,.35,.35,1) 0s both}
+@keyframes abspann{0%{transform:translateY(560px)}100%{transform:none}}
+@media(max-width:640px){.buehne .wrap{padding-top:0}html.js .buehne .wrap{animation-name:abspannklein}@keyframes abspannklein{0%{transform:translateY(calc(100vh - 70vw - 40px))}100%{transform:none}}}
 @media(prefers-reduced-motion:reduce){html.js .buehne .wrap{animation:none}}
 @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.15) translateY(-1.5%)}}
 .buehne .wrap>*{animation:hoch .9s cubic-bezier(.2,.7,.2,1) both}
