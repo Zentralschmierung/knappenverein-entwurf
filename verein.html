@@ -144,6 +144,21 @@ html.js .buehne .wrap{animation:abspann 11s cubic-bezier(.12,.35,.35,1) 0s both}
 @keyframes abspann{0%{transform:translateY(610px)}100%{transform:none}}
 @media(max-width:640px){.buehne .wrap{padding-top:0}html.js .buehne .wrap{animation-name:abspannklein}@keyframes abspannklein{0%{transform:translateY(calc(100vh - 70vw - 40px))}100%{transform:none}}}
 @media(prefers-reduced-motion:reduce){html.js .buehne .wrap{animation:none}}
+/* Handy: Türme spiegeln sich im Hafenwasser (Andreas 08.12.: unterer Bereich nicht nur schwarz) */
+.spiegel{display:none}
+@media(max-width:640px){
+  .spiegel{display:block;position:absolute;left:0;right:0;top:calc(74.4vw - 2px);height:95vw;z-index:-1;overflow:hidden;pointer-events:none;
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 45%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 45%,transparent 100%)}
+  .spiegel::before{content:"";position:absolute;left:-4%;right:-4%;top:0;height:74.4vw;background:url("img/knappen_166942_315044111857075_1780302948_n_jpg.jpg") center 0/110% auto no-repeat;
+    transform:scaleY(-1);transform-origin:50% 0;transform:translateY(74.4vw) scaleY(-1);filter:blur(1.6px) brightness(.55) saturate(1.2) hue-rotate(-8deg);animation:welle 6s ease-in-out infinite alternate}
+  .spiegel i{position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(255,255,255,0) 0 7px,rgba(255,255,255,.05) 7px 8px,rgba(11,12,14,.28) 8px 11px);animation:wellen 4s linear infinite}
+  .spiegel::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,rgba(227,194,90,.55),transparent)}
+  @keyframes welle{from{transform:translateY(74.4vw) scaleY(-1) skewX(-.6deg) translateX(-3px)}to{transform:translateY(74.4vw) scaleY(-1.03) skewX(.6deg) translateX(3px)}}
+  @keyframes wellen{from{background-position:0 0}to{background-position:0 22px}}
+  .buehne .wrap{text-shadow:0 2px 14px rgba(0,0,0,.9)}
+  .buehne::after{background:linear-gradient(180deg,rgba(10,12,14,.35) 0,rgba(10,12,14,0) 40px,rgba(10,12,14,0) 74vw,rgba(10,12,14,.35) 80vw,rgba(10,12,14,.6) 100%)!important}
+}
+@media(max-width:640px) and (prefers-reduced-motion:reduce){.spiegel::before,.spiegel i{animation:none}}
 @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.15) translateY(-1.5%)}}
 .buehne .wrap>*{animation:hoch .9s cubic-bezier(.2,.7,.2,1) both}
 .buehne .wrap>:nth-child(2){animation-delay:.15s}.buehne .wrap>:nth-child(3){animation-delay:.3s}.buehne .wrap>:nth-child(4){animation-delay:.45s}
@@ -355,7 +370,7 @@ footer a:hover{color:var(--gold2)}
 <main>
 <!-- START -->
 <div class="seite" id="start">
-  <div class="buehne"><div class="wrap">
+  <div class="buehne"><div class="spiegel" aria-hidden="true"><i></i></div><div class="wrap">
     <div class="gruss">Glück auf!</div>
     <h1>Bergbautradition im <em>Duisburger Norden</em> lebendig halten.</h1>
     <p class="unter">Der Knappenverein Walsum 2003 e.V. bewahrt die Geschichte des Bergwerks Walsum – mit unserem Museum „Knappenheim“, Ausstellungen und Veranstaltungen für Jung und Alt.</p>
