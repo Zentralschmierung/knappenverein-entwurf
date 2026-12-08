@@ -305,7 +305,7 @@ html:not(.js) .steuer{display:none}
     <div class="tafel">
       <div class="kicker">Es wird warm</div>
       <h2>Je tiefer, desto heißer</h2>
-      <p>Mit jeden hundert Metern Teufe steigt die Temperatur im Gebirge um rund drei Grad. Ohne Wetterführung – frische Luft von über Tage – wäre die Arbeit vor Kohle nicht möglich.</p>
+      <p>Mit jeweils hundert Metern Teufe steigt die Temperatur im Gebirge um rund drei Grad. Ohne Wetterführung – frische Luft von über Tage – wäre die Arbeit vor Kohle nicht möglich.</p>
     </div>
   </section>
 
@@ -823,7 +823,8 @@ const fuellorte = SOHLEN.map(([te, name, jahr]) => {
 const fuellLicht = new THREE.PointLight(0xffd98a, 0, 14, 1.3); scene.add(fuellLicht);
 /* Tropfwasser im Lampenlicht */
 const TN = 160, tropfGeo = new THREE.BufferGeometry(), tp = new Float32Array(TN * 3);
-for (let i = 0; i < TN; i++) { tp[i*3] = (Math.random() - .5) * 4; tp[i*3+1] = (Math.random() - .5) * 14; tp[i*3+2] = .8 + Math.random() * 2.2; }
+const tv0 = new Float32Array(TN);   // jeder Tropfen fällt etwas anders schnell
+for (let i = 0; i < TN; i++) { tp[i*3] = (Math.random() - .5) * 4; tp[i*3+1] = (Math.random() - .5) * 14; tp[i*3+2] = .8 + Math.random() * 2.2; tv0[i] = 6 + Math.random() * 6; }
 tropfGeo.setAttribute('position', new THREE.BufferAttribute(tp, 3));
 const tropfen = new THREE.Points(tropfGeo, new THREE.PointsMaterial({color:0xcfe4ff, size:.045, transparent:true, opacity:.85, depthWrite:false}));
 tropfen.frustumCulled = false; tropfen.visible = false; scene.add(tropfen);
@@ -841,9 +842,10 @@ function echtFahrt(c, teufe, korbY, dt, t) {
   /* Tropfen: fallen mit ~9 m/s, Korb fährt schneller → sie scheinen zu steigen */
   tropfen.visible = e2 > .3;
   if (tropfen.visible) { const a = tropfGeo.attributes.position.array, cy = KY - teufe, dicht = Math.abs(teufe - 339) < 45 ? 1 : .35;
-    for (let i = 0; i < TN; i++) { a[i*3+1] -= 9 * dt; const rel = a[i*3+1] - cy;
-      if (rel < -7) { a[i*3+1] = cy + 7; a[i*3] = (Math.random() - .5) * 4; } else if (rel > 7) { a[i*3+1] = cy - 7; a[i*3] = (Math.random() - .5) * 4; }
-      if (i > TN * dicht) a[i*3+1] = cy - 50; }
+    for (let i = 0; i < TN; i++) { a[i*3+1] -= tv0[i] * dt; let rel = a[i*3+1] - cy;
+      /* aus dem Bild: auf der anderen Seite wieder hinein, Abstand bleibt erhalten → nie alle auf einmal */
+      if (rel < -7 || rel > 7) { rel = ((rel + 7) % 14 + 14) % 14 - 7; a[i*3+1] = cy + rel; a[i*3] = (Math.random() - .5) * 4; a[i*3+2] = .8 + Math.random() * 2.2; } }
+    tropfGeo.setDrawRange(0, Math.round(TN * dicht));
     tropfGeo.attributes.position.needsUpdate = true; }
   /* Ankunft auf der 5. Sohle: Ruck, 1 Glockenschlag, Schwenkgitter geht auf */
   if (c >= .998 && !angekommen) { angekommen = true; ruck = 1; if (window.tonEreignis) window.tonEreignis('halt'); setTimeout(() => { if (angekommen) wurzel.classList.add('gitter-auf'); }, 1000); }
