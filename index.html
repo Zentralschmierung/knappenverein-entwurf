@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="de"><head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knappenverein Walsum</title>
+<meta name="claude:search" content="Komplette Vereinswebseite eines Bergbau-Traditionsvereins mit Museum: Startseite mit großem Foto der Fördergerüste, Über uns, Vorstand, Museum mit Galerie, Aktuelles, Termine, historische Bilder, Steigerlied, Besuchsanmeldung, Gästebuch, Kontakt, Mitgliedsantrag, Partnervereine und Impressum. Kohle-Schwarz und Gold, klassische Serifenschrift, wie eine Vereinschronik.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Knappenverein">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="apple-touch-icon" href="img/knappen_bild2_png.jpg">
+<style>
+/* VOICE  Vereinsseite, warm und stolz, für Mitglieder, Schulen und Besucher
+   IDEA   Vereinschronik und Grubenlampe: Kohle-Schwarz, Messing-Gold, altes Papier
+   PICTURE Fördergerüste WALSUM / KOHLE bei Nacht, groß über die ganze Breite
+   COLOUR Kohle #16181b, Schiefer #2b3036, Gold #c9a227, Papier #f6f3ec
+   TYPE   Georgia (Chronik) + Systemschrift
+   LAYOUT Laptop: Kopfbild voll, Inhalte in 1200px; Handy: alles untereinander, Menü klappt auf */
+:root{color-scheme:light;--kohle:#16181b;--kohle2:#1f2226;--schiefer:#2b3036;--gold:#c9a227;--gold2:#e3c25a;--golddunkel:#8a6d0f;--papier:#f6f3ec;--text:#2a2a2a;--grau:#62666b;--linie:#ddd6c6;--rot:#b23a2e}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font:17px/1.6 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--text);background:var(--papier);overflow-x:clip}
+.serif,h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:normal}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,18px)}
+.knopf{display:inline-block;padding:13px 24px;border-radius:4px;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;border:0;font-family:inherit;min-height:44px}
+.knopf.gold{background:var(--gold);color:#1a1a1a}
+.knopf.gold:hover{background:var(--gold2)}
+.knopf.rand{border:1.5px solid rgba(255,255,255,.75);color:#fff;background:transparent}
+.knopf.dunkel{background:var(--kohle);color:#fff}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+
+/* Kopf */
+header{position:sticky;top:0;z-index:20;background:rgba(18,20,22,.96);backdrop-filter:blur(6px)}
+.kopf{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
+.marke{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
+.marke img{width:52px;height:52px;border-radius:50%;border:2px solid var(--gold);background:#fff;object-fit:cover}
+.marke b{display:block;font-size:18px;font-family:Georgia,serif;font-weight:normal;line-height:1.2}
+.marke span{font-size:12px;color:#c4c9ce;letter-spacing:1px}
+nav.haupt{display:flex;gap:4px;align-items:center}
+nav.haupt a{color:#e4e7ea;font-size:15px;text-decoration:none;padding:10px 11px;border-radius:4px}
+nav.haupt a:hover{color:#fff;background:#2a2e33}
+nav.haupt a.aktiv{color:var(--gold2)}
+nav.haupt a.knopf{margin-left:8px;padding:10px 16px;color:#1a1a1a}
+.menuknopf{display:none;background:none;border:0;color:#fff;font-size:28px;width:44px;height:44px;cursor:pointer}
+
+/* Seiten */
+.seite{display:block}
+html.js .seite{display:none}
+html.js .seite.zeigen{display:block}
+html:not(.js){scroll-padding-top:130px}
+.buehne{position:relative;min-height:640px;color:#fff;display:flex;align-items:flex-end;background:linear-gradient(180deg,rgba(10,12,14,.45) 0%,rgba(10,12,14,.15) 35%,rgba(10,12,14,.88) 100%),url("img/knappen_166942_315044111857075_1780302948_n_jpg.jpg") center 30%/cover no-repeat}
+.buehne .wrap{padding-bottom:80px;width:100%}
+.gruss{color:var(--gold2);letter-spacing:4px;text-transform:uppercase;font-size:14px;font-weight:600;margin-bottom:14px}
+.buehne h1{font-size:clamp(38px,5.4vw,64px);line-height:1.08;max-width:820px}
+.buehne h1 em{color:var(--gold2);font-style:normal}
+.unter{font-size:19px;color:#dde1e5;max-width:640px;margin:20px 0 32px}
+.knoepfe{display:flex;gap:14px;flex-wrap:wrap}
+.leiste{background:var(--kohle);color:#fff}
+.leiste .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.leiste .f{padding:24px 22px;border-left:1px solid #2e3237}
+.leiste .f:first-child{border-left:0;padding-left:0}
+.leiste small{display:block;color:var(--gold2);font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:600}
+.leiste strong{font-size:17px;font-weight:600}
+.leiste a{text-decoration:none}
+section.band{padding:84px 0}
+.kicker{color:var(--golddunkel);letter-spacing:3px;text-transform:uppercase;font-size:13px;font-weight:700}
+h2{font-size:clamp(30px,3.4vw,40px);line-height:1.18;margin:8px 0 18px;color:#1d1f22}
+h3{font-size:23px;line-height:1.25;color:#1d1f22}
+.text p{font-size:17px;color:#3f4246;margin-bottom:16px;max-width:68ch}
+.zwei{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:64px;align-items:center}
+.zahlen{display:flex;gap:40px;margin-top:26px;flex-wrap:wrap}
+.zahlen b{display:block;font-size:42px;color:#1d1f22;font-weight:normal;line-height:1;font-family:Georgia,serif}
+.zahlen span{font-size:14px;color:var(--grau)}
+.bildpaar{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bildpaar img{width:100%;height:400px;object-fit:cover;border-radius:6px}
+.dunkel{background:var(--kohle2);color:#fff}
+.dunkel h2,.dunkel h3{color:#fff}
+.dunkel .kicker{color:var(--gold2)}
+.kopfzeile{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:36px;flex-wrap:wrap}
+.kopfzeile p{color:#b9bec4;max-width:430px}
+.karten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.karte{background:var(--schiefer);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.karte img{width:100%;height:220px;object-fit:cover}
+.karte .in{padding:24px 26px 28px;display:flex;flex-direction:column;flex:1}
+.karte h3{margin-bottom:8px}
+.karte p{color:#c3c8ce;font-size:15px;margin-bottom:16px;flex:1}
+.karte a{color:var(--gold2);font-weight:600;font-size:15px;text-decoration:none}
+
+/* Termine */
+.liste{border-top:2px solid #1d1f22}
+.t{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:20px;align-items:center;padding:18px 0;border-bottom:1px solid var(--linie)}
+.datum{background:#1d1f22;color:#fff;text-align:center;border-radius:6px;padding:9px 0}
+.datum b{display:block;font-size:27px;line-height:1;font-weight:normal;font-family:Georgia,serif}
+.datum span{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold2)}
+.datum.lang b{font-size:19px}
+.t h4{font-size:18px;font-weight:600;color:#1d1f22;line-height:1.3}
+.t p{font-size:15px;color:var(--grau)}
+.tag{font-size:13px;border:1px solid #c9bf9f;border-radius:20px;padding:4px 12px;color:#6e5f24;white-space:nowrap}
+.tag.rot{border-color:#e2b2aa;color:var(--rot)}
+.t.vorbei{opacity:.45}
+.hinweisbox{background:#fff;border:1px solid var(--linie);border-left:4px solid var(--gold);border-radius:6px;padding:16px 20px;margin-top:20px}
+
+/* Galerie */
+.galerie{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.galerie button{border:0;padding:0;background:#ddd;border-radius:6px;overflow:hidden;cursor:zoom-in;aspect-ratio:4/3}
+.galerie img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.galerie button:hover img{transform:scale(1.04)}
+.galerie.hoch button{aspect-ratio:3/4}
+.galerie.sw img{filter:grayscale(.15)}
+.mosaik{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:230px 230px;gap:12px}
+.mosaik button{border:0;padding:0;border-radius:6px;overflow:hidden;cursor:zoom-in}
+.mosaik img{width:100%;height:100%;object-fit:cover}
+.mosaik button:first-child{grid-row:span 2}
+
+/* Unterseiten-Kopf */
+.seitenkopf{background:linear-gradient(90deg,rgba(18,20,22,.95),rgba(18,20,22,.7)),var(--bild,url("img/knappen_166942_315044111857075_1780302948_n_jpg.jpg")) center/cover;color:#fff;padding:70px 0 56px}
+.seitenkopf h1{font-size:clamp(34px,4.4vw,52px);line-height:1.1}
+.seitenkopf p{color:#cfd4d9;max-width:640px;margin-top:12px;font-size:18px}
+.pfad{font-size:14px;color:var(--gold2);margin-bottom:10px}
+.pfad a{text-decoration:none}
+
+/* Tabellen, Formulare */
+.tab{width:100%;border-collapse:collapse;background:#fff;border-radius:8px;overflow:hidden}
+.tab td{padding:13px 18px;border-bottom:1px solid var(--linie)}
+.tab td:first-child{color:var(--grau);width:45%}
+.tab tr:last-child td{border-bottom:0}
+form.formular{background:#fff;border:1px solid var(--linie);border-radius:8px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
+.feld{display:flex;flex-direction:column;gap:6px}
+.feld.voll{grid-column:1/-1}
+.feld label{font-size:15px;font-weight:600;color:#33363a}
+.feld input,.feld select,.feld textarea{font:16px/1.4 inherit;font-family:inherit;padding:11px 12px;border:1px solid #c9c2b0;border-radius:5px;background:#fffdf8;min-height:44px}
+.feld textarea{min-height:120px;resize:vertical}
+.check{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.check input{width:20px;height:20px;margin-top:3px;flex:none}
+.meldung{grid-column:1/-1;display:none;background:#eef4e6;border:1px solid #b9d39d;color:#3c5c1f;border-radius:6px;padding:12px 16px}
+.klein{font-size:14px;color:var(--grau)}
+.aufgaben{list-style:none;display:grid;gap:12px;margin-top:10px}
+.aufgaben li{background:#fff;border:1px solid var(--linie);border-radius:6px;padding:14px 18px 14px 50px;position:relative}
+.aufgaben li::before{content:"⚒";position:absolute;left:16px;top:12px;color:var(--golddunkel);font-size:20px}
+.partner{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.partner a{background:#fff;border:1px solid var(--linie);border-radius:8px;padding:18px;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;min-height:190px;justify-content:center}
+.partner a:hover{border-color:var(--gold)}
+.partner img{max-height:100px;width:auto;object-fit:contain}
+.partner span{font-size:15px;font-weight:600;color:#33363a}
+.gedenken{background:#1d1f22;color:#e9ebee;border-radius:8px;padding:22px 26px;display:flex;gap:18px;align-items:center}
+.gedenken .kreuz{font-size:30px;color:var(--gold2)}
+.spende{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;align-items:start}
+.spende img{border-radius:6px;border:1px solid var(--linie);background:#fff;cursor:zoom-in}
+
+/* Besuch-Band */
+.besuch{background:linear-gradient(90deg,rgba(20,22,25,.94),rgba(20,22,25,.75)),url("img/knappen_haupteingang_bw_walsum_1_jpg.jpg") center/cover;color:#fff;padding:76px 0}
+.besuch .wrap{display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap}
+.besuch h2{color:#fff;margin:6px 0 10px}
+.besuch p{color:#cfd4d9;max-width:620px;font-size:17px}
+
+footer{background:#0f1113;color:#aeb3b9;padding:60px 0 28px;font-size:15px}
+.fuss{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px}
+footer h5{color:#fff;font-size:15px;margin-bottom:12px}
+footer ul{list-style:none}
+footer li{margin-bottom:6px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--gold2)}
+.glueckauf{font-size:30px;color:var(--gold2);margin-top:12px;font-family:Georgia,serif}
+.unten{border-top:1px solid #24272b;margin-top:40px;padding-top:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:#7c8188}
+
+/* Lightbox */
+.lb{position:fixed;inset:0;background:rgba(8,9,10,.94);z-index:50;display:none;align-items:center;justify-content:center;padding:60px 70px}
+.lb.offen{display:flex}
+.lb img{max-height:100%;max-width:100%;object-fit:contain;border-radius:4px}
+.lb button{position:absolute;background:rgba(255,255,255,.1);color:#fff;border:0;width:52px;height:52px;border-radius:50%;font-size:26px;cursor:pointer}
+.lb .zu{top:14px;right:14px}
+.lb .vor{right:10px;top:50%;transform:translateY(-50%)}
+.lb .zur{left:10px;top:50%;transform:translateY(-50%)}
+.lb .nr{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#aab;font-size:14px}
+
+@media(max-width:1020px){
+  nav.haupt{display:none;position:absolute;top:76px;left:0;right:0;background:#141618;flex-direction:column;align-items:stretch;padding:10px max(4vw,18px) 20px;gap:2px}
+  nav.haupt.auf{display:flex}
+  nav.haupt a{padding:13px 10px;font-size:17px}
+  nav.haupt a.knopf{margin:10px 0 0;text-align:center}
+  .menuknopf{display:block}
+}
+@media(max-width:760px){
+  .buehne{min-height:560px}.buehne .wrap{padding-bottom:46px}
+  .unter{font-size:16px}
+  .knoepfe{flex-direction:column}.knopf{text-align:center}
+  .leiste .wrap{grid-template-columns:1fr 1fr}
+  .leiste .f{padding:16px 0;border-left:0;border-top:1px solid #2e3237}
+  section.band{padding:56px 0}
+  .zwei,.spende{grid-template-columns:minmax(0,1fr);gap:32px}
+  .bildpaar img{height:240px}
+  .karten{grid-template-columns:minmax(0,1fr)}
+  .mosaik{grid-template-columns:1fr 1fr;grid-template-rows:200px 140px 140px}
+  .mosaik button:first-child{grid-column:span 2;grid-row:auto}
+  .mosaik button:nth-child(n+6){display:none}
+  .t{grid-template-columns:76px minmax(0,1fr)}.t .tag{grid-column:2;justify-self:start}
+  .datum b{font-size:22px}.datum.lang b{font-size:15px}
+  form.formular{grid-template-columns:minmax(0,1fr);padding:20px}
+  .fuss{grid-template-columns:1fr 1fr}
+  .galerie{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lb{padding:56px 8px}
+  .marke b{font-size:16px}.marke span{display:none}
+}
+@media(max-width:1020px){html:not(.js) .kopf{height:auto;flex-wrap:wrap;padding:10px 0;gap:8px}html:not(.js) nav.haupt{display:flex;position:static;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;padding:0 0 4px;background:none;width:100%;gap:0}html:not(.js) nav.haupt a{padding:8px 10px;font-size:15px;white-space:nowrap;flex:none}html:not(.js) nav.haupt a.knopf{margin:0 0 0 6px;padding:8px 14px}html:not(.js) .menuknopf{display:none}}
+@media(max-width:760px){.galerie.hoch{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.galerie img{transition:none}}
+</style>
+</head>
+<body><div style="position:fixed;right:12px;bottom:12px;z-index:60;background:#c9a227;color:#111;font:700 12px/1 system-ui,sans-serif;padding:7px 12px;border-radius:3px;letter-spacing:1px">ENTWURF</div>
+
+<header>
+  <div class="wrap kopf">
+    <a class="marke" href="#start"><img width="611" height="606" src="img/knappen_bild2_png.jpg" alt="Logo Knappenverein Walsum"><div><b>Knappenverein Walsum</b><span>seit 2003 · Duisburg</span></div></a>
+    <nav class="haupt" id="nav">
+      <a href="#start">Start</a><a href="#ueber-uns">Über uns</a><a href="#museum">Museum</a><a href="#aktuelles">Aktuelles</a><a href="#termine">Termine</a><a href="#geschichte">Geschichte</a><a href="#kontakt">Kontakt</a>
+      <a class="knopf gold" href="#besuch">Besuch anmelden</a>
+    </nav>
+    <button class="menuknopf" id="menuknopf" aria-label="Menü öffnen" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main>
+<!-- START -->
+<div class="seite" id="start">
+  <div class="buehne"><div class="wrap">
+    <div class="gruss">Glück auf!</div>
+    <h1>Bergbautradition im <em>Duisburger Norden</em> lebendig halten.</h1>
+    <p class="unter">Der Knappenverein Walsum 2003 e.V. bewahrt die Geschichte des Bergwerks Walsum – mit unserem Museum „Knappenheim“, Ausstellungen und Veranstaltungen für Jung und Alt.</p>
+    <div class="knoepfe"><a class="knopf gold" href="#museum">Museum besuchen</a><a class="knopf rand" href="#termine">Termine 2027 ansehen</a></div>
+  </div></div>
+  <div class="leiste"><div class="wrap">
+    <div class="f"><small>Museum</small><strong><a href="#museum">Knappenheim</a></strong></div>
+    <div class="f"><small>Adresse</small><strong>Teutonenstr. 11–13, Duisburg</strong></div>
+    <div class="f"><small>Führungen</small><strong><a href="#besuch">Mo – Do nach Anmeldung</a></strong></div>
+    <div class="f"><small>Aktuell</small><strong><a href="#termine">Terminplan 2027 ist online</a></strong></div>
+  </div></div>
+
+  <section class="band"><div class="wrap zwei">
+    <div class="text">
+      <div class="kicker">Wer wir sind</div>
+      <h2>Aus dem Bergwerk Walsum – für die Menschen in Walsum</h2>
+      <p>Der Knappenverein Walsum e.V. wurde im Oktober 2003 gegründet. Wir pflegen die Bergbau- und Bergwerkstradition und begleiten den Strukturwandel in dem Stadtteil, den das Bergwerk Walsum geprägt hat.</p>
+      <p>Seit der Schließung der Schachtanlage im Juni 2008 zeigen wir in unserem Haus, wie der Bergbau Menschen unterschiedlichster Herkunft zusammengebracht hat – besonders gern für Duisburger Schulklassen.</p>
+      <div class="zahlen"><div><b>2003</b><span>gegründet</span></div><div><b>ca. 149</b><span>Mitglieder</span></div><div><b>2008</b><span>letzte Schicht im Bergwerk</span></div></div>
+    </div>
+    <div class="bildpaar"><img width="543" height="800" src="img/knappen_haus_001_jpg.jpg" alt="Bergmannsuniform im Knappenheim" style="object-position:center 25%"><img width="782" height="600" src="img/knappen_haus_017_jpg.jpg" alt="Paradehut und Abzeichen"></div>
+  </div></section>
+
+  <section class="band dunkel"><div class="wrap">
+    <div class="kopfzeile"><div><div class="kicker">Entdecken</div><h2>Was Sie bei uns erleben</h2></div><p>Ausstellungen, Führungen und Begegnung – im Knappenheim wird Bergbaugeschichte greifbar.</p></div>
+    <div class="karten">
+      <div class="karte"><img width="800" height="600" src="img/knappen_haus_025_jpg.jpg" alt="Modelle Strebausbau"><div class="in"><h3>Museum „Knappenheim“</h3><p>Uniformen, Grubenlampen und Modelle aus dem Strebbau – feste und wechselnde Ausstellungen.</p><a href="#museum">Zum Museum →</a></div></div>
+      <div class="karte"><img width="800" height="600" src="img/knappen_haus_020_jpg.jpg" alt="Bergmann in Uniform"><div class="in"><h3>Führungen für Gruppen</h3><p>Für Vereine, Firmen, Familien, Schulklassen und KITA-Gruppen bis 20 Personen – Termine Montag bis Donnerstag.</p><a href="#besuch">Termin anfragen →</a></div></div>
+      <div class="karte"><img width="1053" height="777" src="img/knappen_geschichte_291105_216947471711883_453569040_o_jpg.jpg" alt="Schachtanlage Walsum historisch"><div class="in"><h3>Geschichte des Bergwerks</h3><p>Die Schachtanlage Walsum in historischen Bildern – vom Haupteingang bis unter Tage.</p><a href="#geschichte">Zur Geschichte →</a></div></div>
+    </div>
+  </div></section>
+
+  <section class="band"><div class="wrap zwei" style="align-items:start">
+    <div class="text">
+      <div class="kicker">Termine</div>
+      <h2>Die nächsten Termine</h2>
+      <p>Alle Veranstaltungen des Jahres finden Sie im Terminplan 2027. Zur Anmeldung bitte E-Mail an vorstand@walsumer-knappen.de.</p>
+      <div class="knoepfe" style="margin-top:8px"><a class="knopf gold" href="#termine">Alle Termine 2027</a><a class="knopf dunkel" href="https://www.walsumer-knappen.de/.cm4all/uproc.php/0/Termine%202027.pdf" target="_blank" rel="noopener">Terminplan (PDF)</a></div>
+    </div>
+    <div class="liste" id="naechste"><div class="t"><div class="datum"><b>29</b><span>Jan 2027</span></div><div><h4>Glühweinabend mit Besuch der KKG Wehofen</h4><p>Teutonenstr. 11–13 · Beginn 18:00 Uhr</p></div><span class="tag rot">Anmeldung erforderlich</span></div><div class="t"><div class="datum"><b>11</b><span>Apr 2027</span></div><div><h4>Jahreshauptversammlung mit Neuwahlen</h4><p>Anjas Schützenhof, Friedrich-Ebert-Str. 52, 47179 Duisburg · 11:00 Uhr</p></div><span class="tag">Mitglieder</span></div><div class="t"><div class="datum"><b>24</b><span>Apr 2027</span></div><div><h4>Walsumer Maifest</h4><p>Kometenplatz, Walsum-Aldenrade · 12:00 – 18:00 Uhr</p></div><span class="tag">Für alle</span></div></div>
+  </div></section>
+
+  <section class="band" style="padding-top:0"><div class="wrap">
+    <div class="kicker">Einblicke</div><h2>Aus unserem Haus</h2>
+    <div class="mosaik" data-galerie="mosaik"><button data-g="mosaik" data-i="0" aria-label="Bild 1 vergrößern"><img width="800" height="600" src="img/knappen_haus_024_jpg.jpg" alt=""></button><button data-g="mosaik" data-i="1" aria-label="Bild 2 vergrößern"><img width="800" height="405" src="img/knappen_haus_tafel_jpg.jpg" alt=""></button><button data-g="mosaik" data-i="2" aria-label="Bild 3 vergrößern"><img width="200" height="185" src="img/knappen_vereinsfahne_jpg.jpg" alt=""></button><button data-g="mosaik" data-i="3" aria-label="Bild 4 vergrößern"><img width="751" height="600" src="img/knappen_haus_014_jpg.jpg" alt=""></button><button data-g="mosaik" data-i="4" aria-label="Bild 5 vergrößern"><img width="469" height="687" src="img/knappen_geschichte_308780_216946758378621_2050018790_n_jpg.jpg" alt=""></button></div>
+  </div></section>
+
+  <div class="besuch"><div class="wrap">
+    <div><div class="kicker">Besuch planen</div><h2>Kommen Sie ins Knappenheim</h2><p>Melden Sie Ihre Gruppe online an – wir melden uns schnell mit einem Termin zurück. Auch neue Mitglieder sind herzlich willkommen.</p></div>
+    <div class="knoepfe"><a class="knopf gold" href="#besuch">Besuch anmelden</a><a class="knopf rand" href="#mitglied">Mitglied werden</a></div>
+  </div></div>
+</div>
+
+<!-- ÜBER UNS -->
+<div class="seite" id="ueber-uns">
+  <div class="seitenkopf" style="--bild:url('img/knappen_vereinsfahne_jpg.jpg')"><div class="wrap"><div class="pfad"><a href="#start">Start</a> › Über uns</div><h1>Über uns</h1><p>Gegründet im Oktober 2003 – für die Bergbautradition im Duisburger Norden.</p></div></div>
+  <section class="band"><div class="wrap zwei" style="align-items:start">
+    <div class="text">
+      <p>Der Knappenverein Walsum e.V. wurde im Oktober 2003 gegründet. Ziel des Vereins ist die Pflege der Bergbau- und Bergwerkstradition sowie die aktive Begleitung des Strukturwandels in dem durch das Bergwerk Walsum maßgeblich geprägten Stadtteil im Norden Duisburgs.</p>
+      <p>Als die Schachtanlage Walsum zum Juni 2008 geschlossen wurde, waren wir, der Knappenverein, erst recht bemüht, die Traditionen des Bergbaus zu pflegen und zu erhalten. Spätere Generationen erhalten hiermit die Möglichkeit, viel über die Geschichte der Stadt Duisburg als Bergbauregion zu erfahren, nicht zuletzt aber auch darüber, wie der Bergbau Menschen unterschiedlichster Kultur und Herkunft zusammen vereint hat.</p>
+      <p>Mit festen und wechselnden Ausstellungen möchten wir mit den Besuchern eine Reise durch die Bergbau- und Bergwerksgeschichte in Duisburg unternehmen.</p>
+      <p>Wir haben eine Begegnungsstätte geschaffen, die die Bergbautradition mit ihren Werten bewahrt, durch kulturelle Veranstaltungen die Stadt Duisburg und besonders den Stadtteil Walsum bereichert und den Einfluss des Bergbaus auf die Menschen, die soziale, kulturelle und wirtschaftliche Entwicklung lebendig und anschaulich dokumentiert.</p>
+      <p>Unser kleines Museum, liebevoll „Knappenheim“ genannt, ist ein fester Punkt im Leben der in Duisburg und im Umfeld der ehemaligen Schachtanlage Walsum lebenden Menschen geworden. Wir sprechen interessierte Bürger und im Besonderen Duisburger Schulen an, deren Schülern wir in unserem Haus und unserer Begegnungsstätte einen lebendigen Zugang zur Walsumer Geschichte öffnen möchten.</p>
+      <p>Bis heute gehören dem Verein ca. 149 Mitglieder an – ein Beleg für die attraktive Vereinsarbeit und den Zuspruch zum Verein. Im Walsumer Vereinsleben hat sich der Knappenverein einen festen Platz erworben. Ein Höhepunkt in der Vereinsgeschichte war die feierliche Weihe der prachtvollen Vereinsfahne auf der Barbarafeier des Bergwerkes Walsum im Jahre 2004. Der Knappenverein Walsum e.V. ist beim Registergericht eingetragen und als gemeinnützig anerkannt.</p>
+    </div>
+    <div>
+      <img width="200" height="185" src="img/knappen_vereinsfahne_jpg.jpg" alt="Vereinsfahne des Knappenvereins Walsum" style="width:100%;max-width:360px;border-radius:6px;margin-bottom:26px">
+      <h3>Unsere festen Aufgaben</h3>
+      <ul class="aufgaben">
+        <li>Führungen für interessierte Bürger, Vereine, Schulklassen oder KITA-Gruppen durch unser kleines Museum.</li>
+        <li>Besuche in Pflegeheimen und Altenwohnstätten, um den Bewohnerinnen und Bewohnern ein Stück Geschichte zurückzubringen und Danke zu sagen.</li>
+        <li>Referate über die Geschichte des Duisburger Bergbaus, z. B. bei EAB, KAB, kirchlichen Gruppen oder anderen Institutionen.</li>
+        <li>Und das Wichtigste: „Niemals die Erinnerung an den Bergbau aussterben zu lassen“ – mit den uns zur Verfügung stehenden Mitteln.</li>
+      </ul>
+      <div class="knoepfe" style="margin-top:24px"><a class="knopf dunkel" href="#vorstand">Unser Vorstand</a><a class="knopf gold" href="#mitglied">Mitglied werden</a></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- VORSTAND -->
+<div class="seite" id="vorstand">
+  <div class="seitenkopf"><div class="wrap"><div class="pfad"><a href="#start">Start</a> › <a href="#ueber-uns">Über uns</a> › Vorstand</div><h1>Unser Vorstand 2026</h1><p>Ansprechpartner für Mitglieder, Besucher und Partner.</p></div></div>
+  <section class="band"><div class="wrap zwei" style="align-items:start">
+    <table class="tab" id="vorstandtab"><tbody><tr><td>1. Vorsitzender</td><td><b>Uwe Wandelt</b></td></tr><tr><td>1. stellv. Vorsitzender</td><td><b>Rolf Daniel</b></td></tr><tr><td>2. stellv. Vorsitzender, 1. Fahnenträger</td><td><b>Dirk Tomke</b></td></tr><tr><td>Kassiererin</td><td><b>Claudia Wischert</b></td></tr><tr><td>Schriftführerin</td><td><b>Beata Conrad</b></td></tr><tr><td>Beisitzerin</td><td><b>Gudrun Placzek</b></td></tr><tr><td>Beisitzer</td><td><b>Georg Salomon</b></td></tr><tr><td>Beisitzer</td><td><b>Rainer Simke</b></td></tr><tr><td>Beisitzer</td><td><b>Horst Soden</b></td></tr><tr><td>Beisitzer</td><td><b>Ingo Conrad</b></td></tr><tr><td>Beisitzer</td><td><b>Karl Reischl</b></td></tr></tbody></table>
+    <div class="text">
+      <h3>Kontakt zum Vorstand</h3>
+      <p>E-Mail: vorstand@walsumer-knappen.de<br>Telefon: 0203 4799840</p>
+      <p>In dringenden Fällen erreichen Sie unser Vorstandsmitglied Rolf Daniel unter 0179 2140196.</p>
+      <p class="klein">Am 11.04.2027 finden auf der Jahreshauptversammlung Neuwahlen statt.</p>
+    </div>
+  </div></section>
+</div>
+
+<!-- MUSEUM -->
+<div class="seite" id="museum">
+  <div class="seitenkopf" style="--bild:url('img/knappen_haus_1_og_vorraum_jpg.jpg')"><div class="wrap"><div class="pfad"><a href="#start">Start</a> › Museum</div><h1>Museum „Knappenheim“</h1><p>Unser Vereinshaus an der Teutonenstraße: Grubenlampen, Uniformen, Modelle aus dem Strebbau und Erinnerungsstücke aus dem Bergwerk Walsum.</p></div></div>
+  <section class="band"><div class="wrap">
+    <div class="zwei" style="align-items:start;margin-bottom:48px">
+      <div class="text"><h2>Bergbau zum Anfassen</h2><p>Mit festen und wechselnden Ausstellungen nehmen wir Besucher mit auf eine Reise durch die Bergbau- und Bergwerksgeschichte in Duisburg. Führungen bieten wir für Bürger, Vereine, Firmen, Schulklassen und KITA-Gruppen an.</p></div>
+      <table class="tab">
+        <tbody><tr><td>Adresse</td><td>Teutonenstr. 11–13, 47178 Duisburg</td></tr>
+        <tr><td>Führungen</td><td>Montag bis Donnerstag, ab 10:00 oder ab 15:00 Uhr</td></tr>
+        <tr><td>Gruppen</td><td>bis 10 oder bis 20 Personen</td></tr>
+        <tr><td>Anmeldung</td><td><a href="#besuch">online anfragen</a></td></tr>
+      </tbody></table>
+    </div>
+    <div class="galerie" data-galerie="haus"><button data-g="haus" data-i="0" aria-label="Bild 1 vergrößern"><img width="800" height="494" src="img/knappen_haus_1_og_vorraum_jpg.jpg" alt=""></button><button data-g="haus" data-i="1" aria-label="Bild 2 vergrößern"><img width="769" height="600" src="img/knappen_haus_008_jpg.jpg" alt=""></button><button data-g="haus" data-i="2" aria-label="Bild 3 vergrößern"><img width="543" height="800" src="img/knappen_haus_001_jpg.jpg" alt=""></button><button data-g="haus" data-i="3" aria-label="Bild 4 vergrößern"><img width="800" height="600" src="img/knappen_haus_020_jpg.jpg" alt=""></button><button data-g="haus" data-i="4" aria-label="Bild 5 vergrößern"><img width="782" height="600" src="img/knappen_haus_017_jpg.jpg" alt=""></button><button data-g="haus" data-i="5" aria-label="Bild 6 vergrößern"><img width="751" height="600" src="img/knappen_haus_014_jpg.jpg" alt=""></button><button data-g="haus" data-i="6" aria-label="Bild 7 vergrößern"><img width="582" height="800" src="img/knappen_haus_019_jpg.jpg" alt=""></button><button data-g="haus" data-i="7" aria-label="Bild 8 vergrößern"><img width="763" height="600" src="img/knappen_haus_015_jpg.jpg" alt=""></button><button data-g="haus" data-i="8" aria-label="Bild 9 vergrößern"><img width="759" height="600" src="img/knappen_haus_018_jpg.jpg" alt=""></button><button data-g="haus" data-i="9" aria-label="Bild 10 vergrößern"><img width="800" height="600" src="img/knappen_haus_024_jpg.jpg" alt=""></button><button data-g="haus" data-i="10" aria-label="Bild 11 vergrößern"><img width="800" height="600" src="img/knappen_haus_025_jpg.jpg" alt=""></button><button data-g="haus" data-i="11" aria-label="Bild 12 vergrößern"><img width="800" height="600" src="img/knappen_haus_023_jpg.jpg" alt=""></button><button data-g="haus" data-i="12" aria-label="Bild 13 vergrößern"><img width="508" height="800" src="img/021_1_jpg.jpg" alt=""></button><button data-g="haus" data-i="13" aria-label="Bild 14 vergrößern"><img width="600" height="800" src="img/022_jpg.jpg" alt=""></button><button data-g="haus" data-i="14" aria-label="Bild 15 vergrößern"><img width="800" height="405" src="img/knappen_haus_tafel_jpg.jpg" alt=""></button></div>
+    <div class="knoepfe" style="margin-top:30px"><a class="knopf gold" href="#besuch">Besuch anmelden</a><a class="knopf dunkel" href="#gaestebuch">Gästebuch</a></div>
+  </div></section>
+</div>
+
+<!-- AKTUELLES -->
+<div class="seite" id="aktuelles">
+  <div class="seitenkopf"><div class="wrap"><div class="pfad"><a href="#start">Start</a> › Aktuelles</div><h1>Aktuelles</h1><p>Neuigkeiten, Rückblicke und Termine aus dem Vereinsleben.</p></div></div>
+  <section class="band"><div class="wrap">
+    <div class="gedenken"><span class="kreuz">✝</span><div><b class="serif" style="font-size:20px">Wir trauern um unseren Vereinskameraden Heinz Plückelmann.</b></div></div>
+    <div style="margin-top:44px"><div class="kicker">Neu</div><h2>Der Terminplan 2027 ist online!</h2><p class="text"><a href="#termine">Alle Termine ansehen →</a></p></div>
+    <div style="margin-top:44px"><div class="kicker">Rückblick</div><h2>Barbarafeier 2026</h2><p class="klein" style="margin-bottom:18px">Unser Rückblick in zehn Seiten – zum Lesen antippen.</p>
+      <div class="galerie hoch" data-galerie="barbara"><button data-g="barbara" data-i="0" aria-label="Bild 1 vergrößern"><img width="990" height="1400" src="img/barbara_2026_barbarafeier_2026_rueckblick_1_jpg.jpg" alt=""></button><button data-g="barbara" data-i="1" aria-label="Bild 2 vergrößern"><img width="990" height="1400" src="img/barbara_2026_barbarafeier_2026_rueckblick_2_jpg.jpg" alt=""></button><button data-g="barbara" data-i="2" aria-label="Bild 3 vergrößern"><img width="990" height="1400" src="img/barbara_2026_barbarafeier_2026_rueckblick_3_jpg.jpg" alt=""></button><button data-g="barbara" data-i="3" aria-label="Bild 4 vergrößern"><img width="990" height="1400" src="img/barbara_2026_barbarafeier_2026_rueckblick_4_jpg.jpg" alt=""></button><button data-g="barbara" data-i="4" aria-label="Bild 5 vergrößern"><img width="990" height="1400" src="img/barbara_2026_barbarafeier_2026_rueckblick_5_jpg.jpg" alt=""></button><button data-g="barbara" data-i="5" aria-label="Bild 6 vergrößern"><img width="990" height="1400" src="img/barbara_2026_barbarafeier_2026_rueckblick_6_jpg.jpg" alt=""></button><button data-g="barbara" data-i="6" aria-label="Bild 7 vergrößern"><img width="990" height="1400" src="img/barbara_2026_barbarafeier_2026_rueckblick_7_jpg.jpg" alt=""></button><button data-g="barbara" data-i="7" aria-label="Bild 8 vergrößern"><img width="990" height="1400" src="img/barbara_2026_barbarafeier_2026_rueckblick_8_jpg.jpg" alt=""></button><button data-g="barbara" data-i="8" aria-label="Bild 9 vergrößern"><img width="990" height="1400" src="img/barbara_2026_barbarafeier_2026_rueckblick_9_jpg.jpg" alt=""></button><button data-g="barbara" data-i="9" aria-label="Bild 10 vergrößern"><img width="990" height="1400" src="img/barbara_2026_barbarafeier_2026_rueckblick_10_jpg.jpg" alt=""></button></div></div>
+    <div class="spende" style="margin-top:60px">
+      <div class="text"><div class="kicker">Unterstützen</div><h2>Zum Erhalt und für die Renovierung unseres Knappenheims sind wir für jede Spende dankbar!</h2><p>Den Überweisungsträger finden Sie rechts. Vielen Dank und Glück auf!</p></div>
+      <button style="border:0;background:none;padding:0" data-einzel="img/knappen_ueberweisungstraeger_sepa_jpg.jpg"><img width="989" height="1400" src="img/knappen_ueberweisungstraeger_sepa_jpg.jpg" alt="Überweisungsträger für Spenden"></button>
+    </div>
+  </div></section>
+</div>
+
+<!-- TERMINE -->
+<div class="seite" id="termine">
+  <div class="seitenkopf"><div class="wrap"><div class="pfad"><a href="#start">Start</a> › Termine</div><h1>Termine 2027</h1><p>Zur Anmeldung bitte E-Mail an vorstand@walsumer-knappen.de nutzen.</p></div></div>
+  <section class="band"><div class="wrap zwei" style="align-items:start">
+    <div><div class="liste" id="alleTermine"><div class="t"><div class="datum"><b>29</b><span>Jan 2027</span></div><div><h4>Glühweinabend mit Besuch der KKG Wehofen</h4><p>Teutonenstr. 11–13 · Beginn 18:00 Uhr</p></div><span class="tag rot">Anmeldung erforderlich</span></div><div class="t"><div class="datum"><b>11</b><span>Apr 2027</span></div><div><h4>Jahreshauptversammlung mit Neuwahlen</h4><p>Anjas Schützenhof, Friedrich-Ebert-Str. 52, 47179 Duisburg · 11:00 Uhr</p></div><span class="tag">Mitglieder</span></div><div class="t"><div class="datum"><b>24</b><span>Apr 2027</span></div><div><h4>Walsumer Maifest</h4><p>Kometenplatz, Walsum-Aldenrade · 12:00 – 18:00 Uhr</p></div><span class="tag">Für alle</span></div><div class="t"><div class="datum"><b>22</b><span>Mai 2027</span></div><div><h4>Tag der offenen Tür</h4><p>Teutonenstr. 11–13 · Beginn 15:00 Uhr</p></div><span class="tag">Für alle</span></div><div class="t"><div class="datum lang"><b>27.–30</b><span>Mai 2027</span></div><div><h4>Fahrt nach Kiel</h4><p>Mehrtägige Vereinsfahrt</p></div><span class="tag rot">zurzeit ausgebucht</span></div><div class="t"><div class="datum"><b>13</b><span>Jun 2027</span></div><div><h4>Sommerfest der Vereine im Driesenbusch</h4><p>ab 11:00 Uhr</p></div><span class="tag">Wir sind dabei</span></div><div class="t"><div class="datum"><b>04</b><span>Sep 2027</span></div><div><h4>Sommerfest Knappenverein Walsum</h4><p>Teutonenstr. 11–13 · Beginn 15:00 Uhr</p></div><span class="tag rot">Anmeldung erforderlich</span></div><div class="t"><div class="datum"><b>09</b><span>Okt 2027</span></div><div><h4>Oktoberfest Knappenverein Walsum</h4><p>Teutonenstr. 11–13 · Beginn 18:00 Uhr</p></div><span class="tag rot">Anmeldung erforderlich</span></div><div class="t"><div class="datum"><b>27</b><span>Nov 2027</span></div><div><h4>Walsumer Weihnachtsmarkt</h4><p>Kometenplatz · 12:00 Uhr</p></div><span class="tag">Wir sind vielleicht dabei</span></div><div class="t"><div class="datum"><b>11</b><span>Dez 2027</span></div><div><h4>Fahrt zum Weihnachtsmarkt</h4><p>Abfahrt 11:00 Uhr · Ziel und nähere Infos folgen</p></div><span class="tag rot">Anmeldung erforderlich</span></div></div>
+      <div class="hinweisbox">Über zusätzliche Termine und Fahrten informieren wir zeitnah. Änderungen vorbehalten. <i>Der Vorstand</i></div></div>
+    <div><h3 style="margin-bottom:12px">Terminplan zum Herunterladen</h3><a href="https://www.walsumer-knappen.de/.cm4all/uproc.php/0/Termine%202027.pdf" target="_blank" rel="noopener"><img width="990" height="1400" src="img/termine_2027_jpg.jpg" alt="Terminplan 2027" style="border:1px solid var(--linie);border-radius:6px;background:#fff"></a><p class="klein" style="margin-top:8px">Antippen öffnet das PDF.</p></div>
+  </div></section>
+</div>
+
+<!-- GESCHICHTE -->
+<div class="seite" id="geschichte">
+  <div class="seitenkopf" style="--bild:url('img/knappen_geschichte_303053_216946875045276_2054212049_n_jpg.jpg')"><div class="wrap"><div class="pfad"><a href="#start">Start</a> › Geschichte</div><h1>Die Geschichte unserer Schachtanlage in Bildern</h1><p>Eindrücke und Impressionen aus dem Bergwerk Walsum – über und unter Tage.</p></div></div>
+  <section class="band"><div class="wrap">
+    <div class="galerie sw" data-galerie="geschichte"><button data-g="geschichte" data-i="0" aria-label="Bild 1 vergrößern"><img width="1053" height="777" src="img/knappen_geschichte_291105_216947471711883_453569040_o_jpg.jpg" alt=""></button><button data-g="geschichte" data-i="1" aria-label="Bild 2 vergrößern"><img width="664" height="442" src="img/knappen_geschichte_303053_216946875045276_2054212049_n_jpg.jpg" alt=""></button><button data-g="geschichte" data-i="2" aria-label="Bild 3 vergrößern"><img width="469" height="687" src="img/knappen_geschichte_308780_216946758378621_2050018790_n_jpg.jpg" alt=""></button><button data-g="geschichte" data-i="3" aria-label="Bild 4 vergrößern"><img width="690" height="460" src="img/knappen_geschichte_318595_216947241711906_1637789086_n_jpg.jpg" alt=""></button><button data-g="geschichte" data-i="4" aria-label="Bild 5 vergrößern"><img width="838" height="558" src="img/knappen_geschichte_316712_216946961711934_1924210256_n_jpg.jpg" alt=""></button><button data-g="geschichte" data-i="5" aria-label="Bild 6 vergrößern"><img width="906" height="672" src="img/knappen_geschichte_308625_216955215044442_701840253_n_jpg.jpg" alt=""></button><button data-g="geschichte" data-i="6" aria-label="Bild 7 vergrößern"><img width="614" height="409" src="img/knappen_geschichte_308353_216947155045248_482559583_n_jpg.jpg" alt=""></button><button data-g="geschichte" data-i="7" aria-label="Bild 8 vergrößern"><img width="1008" height="734" src="img/knappen_geschichte_325176_216955235044440_519717603_o_jpg.jpg" alt=""></button><button data-g="geschichte" data-i="8" aria-label="Bild 9 vergrößern"><img width="462" height="694" src="img/knappen_geschichte_320856_216946845045279_113157322_n_jpg.jpg" alt=""></button><button data-g="geschichte" data-i="9" aria-label="Bild 10 vergrößern"><img width="876" height="656" src="img/knappen_geschichte_316219_216955201711110_682973710_n_jpg.jpg" alt=""></button><button data-g="geschichte" data-i="10" aria-label="Bild 11 vergrößern"><img width="815" height="610" src="img/knappen_geschichte_317724_216955388377758_541497948_n_jpg.jpg" alt=""></button><button data-g="geschichte" data-i="11" aria-label="Bild 12 vergrößern"><img width="919" height="698" src="img/knappen_geschichte_312509_216955008377796_2064358073_n_jpg.jpg" alt=""></button><button data-g="geschichte" data-i="12" aria-label="Bild 13 vergrößern"><img width="600" height="400" src="img/knappen_geschichte_318566_216946725045291_698304017_n_jpg.jpg" alt=""></button><button data-g="geschichte" data-i="13" aria-label="Bild 14 vergrößern"><img width="600" height="400" src="img/knappen_geschichte_312997_216946945045269_1369364808_n_jpg.jpg" alt=""></button><button data-g="geschichte" data-i="14" aria-label="Bild 15 vergrößern"><img width="885" height="643" src="img/knappen_geschichte_317260_216954795044484_314689006_n_jpg.jpg" alt=""></button></div>
+    <div class="knoepfe" style="margin-top:30px"><a class="knopf dunkel" href="#steigerlied">Unser Steigerlied</a></div>
+  </div></section>
+</div>
+
+<!-- STEIGERLIED -->
+<div class="seite" id="steigerlied">
+  <div class="seitenkopf"><div class="wrap"><div class="pfad"><a href="#start">Start</a> › <a href="#geschichte">Geschichte</a> › Steigerlied</div><h1>Unser Steigerlied</h1><p>Das Lied der Bergleute – zum Mitsingen und Herunterladen.</p></div></div>
+  <section class="band"><div class="wrap" style="max-width:820px">
+    <button style="border:0;background:none;padding:0;cursor:zoom-in" data-einzel="img/knappen_steigerlied_jpg.jpg"><img width="975" height="1400" src="img/knappen_steigerlied_jpg.jpg" alt="Steigerlied" style="border-radius:6px;border:1px solid var(--linie)"></button>
+  </div></section>
+</div>
+
+<!-- BESUCH -->
+<div class="seite" id="besuch">
+  <div class="seitenkopf" style="--bild:url('img/knappen_haus_020_jpg.jpg')"><div class="wrap"><div class="pfad"><a href="#start">Start</a> › Besuch anmelden</div><h1>Sie möchten unser Museum besichtigen?</h1><p>Hier können Sie einen Termin anfragen. Führungen bieten wir Montag bis Donnerstag an.</p></div></div>
+  <section class="band"><div class="wrap" style="max-width:900px">
+    <form class="formular" data-form="">
+      <div class="feld"><label for="b-vn">Vorname *</label><input id="b-vn" required=""></div>
+      <div class="feld"><label for="b-nn">Nachname *</label><input id="b-nn" required=""></div>
+      <div class="feld"><label for="b-em">E-Mail *</label><input id="b-em" type="email" required=""></div>
+      <div class="feld"><label for="b-tel">Telefon *</label><input id="b-tel" type="tel" required=""></div>
+      <div class="feld"><label for="b-gr">Größe der Gruppe *</label><select id="b-gr" required=""><option value="">auswählen</option><option>Bis 10 Personen</option><option>Bis 20 Personen</option></select></div>
+      <div class="feld"><label for="b-pk">Personenkreis *</label><select id="b-pk" required=""><option value="">auswählen</option><option>Erwachsene</option><option>Kinder</option><option>Gemischt</option><option>Schulklasse</option></select></div>
+      <div class="feld"><label for="b-dat">Terminwunsch (nur Mo – Do) *</label><input id="b-dat" type="date" required=""></div>
+      <div class="feld"><label for="b-uhr">Uhrzeit *</label><select id="b-uhr" required=""><option value="">auswählen</option><option>Ab 10:00 Uhr</option><option>Ab 15:00 Uhr</option></select></div>
+      <div class="feld voll"><label for="b-wir">Wir sind</label><select id="b-wir"><option value="">auswählen</option><option>Verein</option><option>Firma</option><option>Privatpersonen</option></select></div>
+      <div class="feld voll"><label for="b-msg">Nachricht *</label><textarea id="b-msg" required="">Wir möchten gerne das Museum besichtigen und bitten um einen Termin.</textarea></div>
+      <label class="check"><input type="checkbox" required="" id="b-ds"><span>Ich erkläre mich mit der Verarbeitung der eingegebenen Daten sowie der Datenschutzerklärung einverstanden. *</span></label>
+      <div class="meldung" role="status">Vorschau: Auf der echten Seite wird die Anfrage hier an den Vorstand gesendet.</div>
+      <div><button class="knopf gold" type="button" data-senden="">Anfrage senden</button></div>
+      <div class="klein" style="align-self:center">* Pflichtfelder</div>
+    </form>
+  </div></section>
+</div>
+
+<!-- GÄSTEBUCH -->
+<div class="seite" id="gaestebuch">
+  <div class="seitenkopf"><div class="wrap"><div class="pfad"><a href="#start">Start</a> › <a href="#museum">Museum</a> › Gästebuch</div><h1>Gästebuch</h1><p>Wir freuen uns über jeden Eintrag. Ein einfaches „Hallo“ lesen wir genauso gern wie eine Meinung, einen Rat oder freundliche Kritik.</p></div></div>
+  <section class="band"><div class="wrap" style="max-width:900px">
+    <form class="formular" data-form="">
+      <div class="feld"><label for="g-vn">Vorname</label><input id="g-vn"></div>
+      <div class="feld"><label for="g-nn">Nachname *</label><input id="g-nn" required=""></div>
+      <div class="feld voll"><label for="g-em">E-Mail</label><input id="g-em" type="email"></div>
+      <div class="feld voll"><label for="g-txt">Ihr Eintrag *</label><textarea id="g-txt" required=""></textarea></div>
+      <div class="meldung" role="status">Vorschau: Auf der echten Seite erscheint der Eintrag nach Freigabe hier.</div>
+      <div><button class="knopf gold" type="button" data-senden="">Eintragen</button></div>
+    </form>
+    <p class="klein" style="margin-top:20px">Noch keine Einträge – schreiben Sie den ersten!</p>
+  </div></section>
+</div>
+
+<!-- KONTAKT -->
+<div class="seite" id="kontakt">
+  <div class="seitenkopf"><div class="wrap"><div class="pfad"><a href="#start">Start</a> › Kontakt</div><h1>Kontakt</h1><p>Der einfachste Weg, mit uns in Kontakt zu treten. Wir antworten so schnell wie möglich.</p></div></div>
+  <section class="band"><div class="wrap zwei" style="align-items:start">
+    <form class="formular" data-form="">
+      <div class="feld"><label for="k-vn">Vorname *</label><input id="k-vn" required=""></div>
+      <div class="feld"><label for="k-nn">Nachname *</label><input id="k-nn" required=""></div>
+      <div class="feld"><label for="k-em">E-Mail *</label><input id="k-em" type="email" required=""></div>
+      <div class="feld"><label for="k-tel">Telefon</label><input id="k-tel" type="tel"></div>
+      <div class="feld voll"><label for="k-msg">Nachricht *</label><textarea id="k-msg" required=""></textarea></div>
+      <label class="check"><input type="checkbox" required="" id="k-ds"><span>Ich erkläre mich mit der Verarbeitung der eingegebenen Daten sowie der Datenschutzerklärung einverstanden. *</span></label>
+      <div class="meldung" role="status">Vorschau: Auf der echten Seite wird die Nachricht an den Vorstand gesendet. Vielen Dank!</div>
+      <div><button class="knopf gold" type="button" data-senden="">Nachricht senden</button></div>
+    </form>
+    <div>
+      <table class="tab">
+        <tbody><tr><td>Verein</td><td>Knappenverein Walsum 2003 e.V.</td></tr>
+        <tr><td>Adresse</td><td>Teutonenstr. 11–13<br>47178 Duisburg</td></tr>
+        <tr><td>Telefon / Fax</td><td>0203 4799840</td></tr>
+        <tr><td>E-Mail</td><td>vorstand@walsumer-knappen.de</td></tr>
+        <tr><td>Dringende Fälle</td><td>Rolf Daniel, 0179 2140196</td></tr>
+      </tbody></table>
+      <div class="knoepfe" style="margin-top:22px"><a class="knopf dunkel" href="#mitglied">Mitglied werden</a></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- MITGLIED -->
+<div class="seite" id="mitglied">
+  <div class="seitenkopf"><div class="wrap"><div class="pfad"><a href="#start">Start</a> › <a href="#kontakt">Kontakt</a> › Aufnahmeantrag</div><h1>Mitglied werden</h1><p>Sie möchten Mitglied werden? Wir freuen uns darüber!</p></div></div>
+  <section class="band"><div class="wrap zwei" style="align-items:start">
+    <div class="text">
+      <p>Bitte füllen Sie den Aufnahmeantrag aus und senden ihn unterschrieben an vorstand@walsumer-knappen.de – oder werfen ihn in den Briefkasten an unserem Vereinshaus, Teutonenstr. 11–13, 47178 Duisburg.</p>
+      <p class="serif" style="font-size:24px;color:var(--golddunkel)">Danke und Glück auf!</p>
+      <a class="knopf gold" href="https://www.walsumer-knappen.de/.cm4all/uproc.php/0/Aufnahmeantrag_1.pdf" target="_blank" rel="noopener">Aufnahmeantrag herunterladen (PDF, 125 KB)</a>
+    </div>
+    <img width="800" height="405" src="img/knappen_haus_tafel_jpg.jpg" alt="Vereinstafel Knappenverein Walsum" style="border-radius:6px">
+  </div></section>
+</div>
+
+<!-- PARTNER -->
+<div class="seite" id="partner">
+  <div class="seitenkopf"><div class="wrap"><div class="pfad"><a href="#start">Start</a> › Partner</div><h1>Befreundete Vereine und Institutionen</h1><p>Mit ihnen sind wir in Walsum und darüber hinaus verbunden.</p></div></div>
+  <section class="band"><div class="wrap"><div class="partner" id="partner"></div></div></section>
+</div>
+
+<!-- IMPRESSUM -->
+<div class="seite" id="impressum">
+  <div class="seitenkopf"><div class="wrap"><div class="pfad"><a href="#start">Start</a> › Impressum</div><h1>Impressum</h1></div></div>
+  <section class="band"><div class="wrap text">
+    <p><b>Knappenverein Walsum 2003 e.V.</b><br>Teutonenstr. 11–13<br>47178 Duisburg</p>
+    <p>Vereinsregister: VR 4134<br>Registergericht: Amtsgericht Duisburg</p>
+    <p>Telefon: 0203 4799840<br>Telefax: 0203 4799840<br>E-Mail: vorstand@walsumer-knappen.de</p>
+    <p>Redaktionell verantwortlich: Vorstand</p>
+    <h3 style="margin:28px 0 10px">EU-Streitschlichtung</h3>
+    <p>Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit: <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener">https://ec.europa.eu/consumers/odr/</a>. Unsere E-Mail-Adresse finden Sie oben im Impressum.</p>
+    <h3 style="margin:28px 0 10px">Verbraucherstreitbeilegung / Universalschlichtungsstelle</h3>
+    <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+    <h3 style="margin:28px 0 10px">Datenschutz</h3>
+    <p>Die Datenschutzerklärung wird aus dem Strato-Baukasten übernommen.</p>
+  </div></section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <div class="fuss">
+    <div><a class="marke" href="#start"><img width="611" height="606" src="img/knappen_bild2_png.jpg" alt=""><div><b>Knappenverein Walsum 2003 e.V.</b></div></a><div class="glueckauf">Glück auf!</div></div>
+    <div><h5>Besuchen</h5><ul><li>Teutonenstr. 11–13</li><li>47178 Duisburg</li><li><a href="#besuch">Mo – Do nach Anmeldung</a></li></ul></div>
+    <div><h5>Kontakt</h5><ul><li>Telefon 0203 4799840</li><li>vorstand@walsumer-knappen.de</li><li><a href="#kontakt">Kontaktformular</a></li></ul></div>
+    <div><h5>Verein</h5><ul><li><a href="#vorstand">Vorstand</a></li><li><a href="#steigerlied">Steigerlied</a></li><li><a href="#gaestebuch">Gästebuch</a></li><li><a href="#mitglied">Aufnahmeantrag</a></li><li><a href="#partner">Partner</a></li></ul></div>
+  </div>
+  <div class="unten"><span>© 2027 Knappenverein Walsum 2003 e.V. · VR 4134 Amtsgericht Duisburg</span><span><a href="#impressum">Impressum</a> · <a href="#impressum">Datenschutz</a></span></div>
+</div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Bildansicht">
+  <img id="lbimg" alt="">
+  <button class="zu" id="lbzu" aria-label="Schließen">✕</button>
+  <button class="zur" id="lbzur" aria-label="Vorheriges Bild">‹</button>
+  <button class="vor" id="lbvor" aria-label="Nächstes Bild">›</button>
+  <div class="nr" id="lbnr"></div>
+</div>
+
+<script>
+{
+const I = 'img/';
+const GAL = {
+  haus: ['knappen_haus_1_og_vorraum_jpg','knappen_haus_008_jpg','knappen_haus_001_jpg','knappen_haus_020_jpg','knappen_haus_017_jpg','knappen_haus_014_jpg','knappen_haus_019_jpg','knappen_haus_015_jpg','knappen_haus_018_jpg','knappen_haus_024_jpg','knappen_haus_025_jpg','knappen_haus_023_jpg','021_1_jpg','022_jpg','knappen_haus_tafel_jpg'],
+  geschichte: ['knappen_geschichte_291105_216947471711883_453569040_o_jpg','knappen_geschichte_303053_216946875045276_2054212049_n_jpg','knappen_geschichte_308780_216946758378621_2050018790_n_jpg','knappen_geschichte_318595_216947241711906_1637789086_n_jpg','knappen_geschichte_316712_216946961711934_1924210256_n_jpg','knappen_geschichte_308625_216955215044442_701840253_n_jpg','knappen_geschichte_308353_216947155045248_482559583_n_jpg','knappen_geschichte_325176_216955235044440_519717603_o_jpg','knappen_geschichte_320856_216946845045279_113157322_n_jpg','knappen_geschichte_316219_216955201711110_682973710_n_jpg','knappen_geschichte_317724_216955388377758_541497948_n_jpg','knappen_geschichte_312509_216955008377796_2064358073_n_jpg','knappen_geschichte_318566_216946725045291_698304017_n_jpg','knappen_geschichte_312997_216946945045269_1369364808_n_jpg','knappen_geschichte_317260_216954795044484_314689006_n_jpg'],
+  barbara: [1,2,3,4,5,6,7,8,9,10].map(n => 'barbara_2026_barbarafeier_2026_rueckblick_' + n + '_jpg'),
+  mosaik: ['knappen_haus_024_jpg','knappen_haus_tafel_jpg','knappen_vereinsfahne_jpg','knappen_haus_014_jpg','knappen_geschichte_308780_216946758378621_2050018790_n_jpg']
+};
+const TERMINE = [
+  {d:'2027-01-29',t:'Glühweinabend mit Besuch der KKG Wehofen',o:'Teutonenstr. 11–13 · Beginn 18:00 Uhr',tag:'Anmeldung erforderlich',rot:1},
+  {d:'2027-04-11',t:'Jahreshauptversammlung mit Neuwahlen',o:'Anjas Schützenhof, Friedrich-Ebert-Str. 52, 47179 Duisburg · 11:00 Uhr',tag:'Mitglieder'},
+  {d:'2027-04-24',t:'Walsumer Maifest',o:'Kometenplatz, Walsum-Aldenrade · 12:00 – 18:00 Uhr',tag:'Für alle'},
+  {d:'2027-05-22',t:'Tag der offenen Tür',o:'Teutonenstr. 11–13 · Beginn 15:00 Uhr',tag:'Für alle'},
+  {d:'2027-05-27',bis:'30.05.',t:'Fahrt nach Kiel',o:'Mehrtägige Vereinsfahrt',tag:'zurzeit ausgebucht',rot:1},
+  {d:'2027-06-13',t:'Sommerfest der Vereine im Driesenbusch',o:'ab 11:00 Uhr',tag:'Wir sind dabei'},
+  {d:'2027-09-04',t:'Sommerfest Knappenverein Walsum',o:'Teutonenstr. 11–13 · Beginn 15:00 Uhr',tag:'Anmeldung erforderlich',rot:1},
+  {d:'2027-10-09',t:'Oktoberfest Knappenverein Walsum',o:'Teutonenstr. 11–13 · Beginn 18:00 Uhr',tag:'Anmeldung erforderlich',rot:1},
+  {d:'2027-11-27',t:'Walsumer Weihnachtsmarkt',o:'Kometenplatz · 12:00 Uhr',tag:'Wir sind vielleicht dabei'},
+  {d:'2027-12-11',t:'Fahrt zum Weihnachtsmarkt',o:'Abfahrt 11:00 Uhr · Ziel und nähere Infos folgen',tag:'Anmeldung erforderlich',rot:1}
+];
+const VORSTAND = [['1. Vorsitzender','Uwe Wandelt'],['1. stellv. Vorsitzender','Rolf Daniel'],['2. stellv. Vorsitzender, 1. Fahnenträger','Dirk Tomke'],['Kassiererin','Claudia Wischert'],['Schriftführerin','Beata Conrad'],['Beisitzerin','Gudrun Placzek'],['Beisitzer','Georg Salomon'],['Beisitzer','Rainer Simke'],['Beisitzer','Horst Soden'],['Beisitzer','Ingo Conrad'],['Beisitzer','Karl Reischl']];
+const PARTNER = [
+  ['knappen_knapppenverein_lohberg_jpg.jpg','Knappenverein Dinslaken-Lohberg 1890 e.V.',''],
+  ['knappen_wappen_landesverband_1_jpg.jpg','Landesverband der Knappenvereine NRW','https://knappen-nrw.de/'],
+  ['knappen_kkg_wehofen_1_png.jpg','KKG Wehofen 1972','https://kkg-wehofen.com/'],
+  ['knappen_gruen_weiss_walsum_png.png','KG Grün-Weiss Walsum e.V.','https://www.kg-gruen-weiss.de'],
+  ['knappen_rotweiss_logo_ii_png.png','Walsumer Karneval','https://walsumer-karneval.de'],
+  ['knappen_logo_png.jpg','1. Schwimmverein Walsum 1959 e.V.','http://www.schwimmverein-walsum.de/'],
+  ['knappen_igbce_bez_duisburg_gif.png','IG BCE Bezirk Niederrhein','https://igbce.de/igbce/vor-ort/in-der-region/landesbezirke-und-bezirke/bezirk-niederrhein'],
+  ['knappen_links_1_gif.png','BST','http://www.bst-wandelt.de']
+];
+const MON = ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const heute = new Date(); heute.setHours(0,0,0,0);
+const datum = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const terminZeile = x => { const dt = datum(x.d); const vorbei = dt < heute;
+  return `<div class="t${vorbei ? ' vorbei' : ''}"><div class="datum${x.bis ? ' lang' : ''}"><b>${x.bis ? String(dt.getDate()).padStart(2,'0') + '.–' + x.bis.slice(0,2) : String(dt.getDate()).padStart(2,'0')}</b><span>${MON[dt.getMonth()]} ${dt.getFullYear()}</span></div><div><h4>${esc(x.t)}</h4><p>${esc(x.o)}</p></div><span class="tag${x.rot ? ' rot' : ''}">${esc(x.tag)}</span></div>`; };
+const leer = id => !document.getElementById(id).children.length;
+if (leer('alleTermine')) document.getElementById('alleTermine').innerHTML =TERMINE.map(terminZeile).join('');
+const kommend = TERMINE.filter(x => datum(x.d) >= heute);
+if (leer('naechste')) document.getElementById('naechste').innerHTML =(kommend.length ? kommend : TERMINE).slice(0,3).map(terminZeile).join('');
+if (leer('vorstandtab')) document.getElementById('vorstandtab').innerHTML =VORSTAND.map(([f,n]) => `<tr><td>${esc(f)}</td><td><b>${esc(n)}</b></td></tr>`).join('');
+if (leer('partner')) document.getElementById('partner').innerHTML =PARTNER.map(([b,n,u]) => `<a ${u ? `href="${esc(u)}" target="_blank" rel="noopener"` : 'href="#partner"'}><img src="${I + b}" alt=""><span>${esc(n)}</span></a>`).join('');
+document.querySelectorAll('[data-galerie]').forEach(el => {
+  const k = el.dataset.galerie; if (el.children.length) return;
+  el.innerHTML = GAL[k].map((f, i) => `<button data-g="${k}" data-i="${i}" aria-label="Bild ${i+1} vergrößern"><img src="${I + f}.jpg" alt=""></button>`).join('');
+});
+
+/* Lightbox */
+const lb = document.getElementById('lb'), lbimg = document.getElementById('lbimg'), lbnr = document.getElementById('lbnr');
+let liste = [], pos = 0;
+const zeige = () => { lbimg.src = liste[pos]; lbnr.textContent = liste.length > 1 ? (pos + 1) + ' / ' + liste.length : '';
+  document.getElementById('lbvor').style.display = document.getElementById('lbzur').style.display = liste.length > 1 ? '' : 'none'; };
+const oeffne = (l, p) => { liste = l; pos = p; zeige(); lb.classList.add('offen'); document.getElementById('lbzu').focus(); };
+const schliesse = () => lb.classList.remove('offen');
+const weiter = n => { pos = (pos + n + liste.length) % liste.length; zeige(); };
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-g]'); if (g) { const k = g.dataset.g; oeffne([...document.querySelectorAll('[data-galerie="' + k + '"] img')].map(i => i.src), +g.dataset.i); return; }
+  const ei = e.target.closest('[data-einzel]'); if (ei) oeffne([ei.dataset.einzel], 0);
+});
+document.getElementById('lbzu').addEventListener('click', schliesse);
+document.getElementById('lbvor').addEventListener('click', () => weiter(1));
+document.getElementById('lbzur').addEventListener('click', () => weiter(-1));
+lb.addEventListener('click', e => { if (e.target === lb) schliesse(); });
+document.addEventListener('keydown', e => { if (!lb.classList.contains('offen')) return;
+  if (e.key === 'Escape') schliesse(); if (e.key === 'ArrowRight') weiter(1); if (e.key === 'ArrowLeft') weiter(-1); });
+
+/* Formulare (Vorschau) */
+document.querySelectorAll('[data-form]').forEach(f => f.querySelector('[data-senden]').addEventListener('click', () => { if (f.reportValidity()) f.querySelector('.meldung').style.display = 'block'; }));
+
+/* Menü + Seitenwechsel */
+const nav = document.getElementById('nav'), mk = document.getElementById('menuknopf');
+mk.addEventListener('click', () => { const auf = nav.classList.toggle('auf'); mk.setAttribute('aria-expanded', auf); });
+const SEITEN = ['start','ueber-uns','vorstand','museum','aktuelles','termine','geschichte','steigerlied','besuch','gaestebuch','kontakt','mitglied','partner','impressum'];
+const HAUPT = {vorstand:'ueber-uns',mitglied:'kontakt',gaestebuch:'museum',steigerlied:'geschichte',partner:'',impressum:''};
+const route = () => {
+  let h = location.hash.slice(1); if (!SEITEN.includes(h)) h = 'start';
+  document.querySelectorAll('.seite').forEach(s => s.classList.toggle('zeigen', s.id === h));
+  const aktiv = h in HAUPT ? HAUPT[h] : h;
+  nav.querySelectorAll('a').forEach(a => a.classList.toggle('aktiv', a.getAttribute('href') === '#' + aktiv && !a.classList.contains('knopf')));
+  nav.classList.remove('auf'); mk.setAttribute('aria-expanded', 'false');
+  window.scrollTo(0, 0);
+};
+window.addEventListener('hashchange', route);
+route();
+}
+</script>
+
+
+</body></html>
