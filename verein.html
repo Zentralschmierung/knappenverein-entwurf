@@ -116,7 +116,7 @@ nav.haupt a.knopf{margin-left:8px;padding:10px 16px;color:#1a1a1a}
 @media(max-width:900px){.kt{grid-template-columns:1fr}.kt-form{order:-1}}
 @media(max-width:560px){.kt-zwei{grid-template-columns:1fr}}
 nav.haupt a{white-space:nowrap}@media(max-width:1340px) and (min-width:1021px){nav.haupt{gap:0}nav.haupt a{padding:10px 8px;font-size:14.5px}nav.haupt a.knopf{margin-left:6px;padding:10px 13px}}
-/* Online-Führung */
+/* Video-Rundgang (vorher Online-Führung) */
 .of-ablauf{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;counter-reset:x}
 .of-ablauf li{position:relative;background:#fff;border:1px solid var(--linie);border-top:4px solid var(--gold);border-radius:10px;padding:22px 18px 18px}
 .of-ablauf li span{position:absolute;top:-19px;left:16px;width:34px;height:34px;border-radius:50%;background:var(--kohle);color:var(--gold2);display:grid;place-items:center;font:700 16px Georgia,serif;border:2px solid var(--gold)}
@@ -130,6 +130,14 @@ nav.haupt a{white-space:nowrap}@media(max-width:1340px) and (min-width:1021px){n
 .of-box{background:#fff;border:1px solid var(--linie);border-left:4px solid var(--gold);border-radius:10px;padding:18px 20px}
 .of-box h3{margin:0 0 8px;font:normal 21px Georgia,serif}
 .of-box ul{margin:0;padding-left:18px;color:var(--grau)}.of-box li{margin:4px 0}
+.vr-platzhalter{position:relative;aspect-ratio:16/9;max-width:980px;margin:0 auto;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:#fff;padding:20px;
+  background:linear-gradient(rgba(16,18,20,.55),rgba(16,18,20,.8)),url("img/knappen_haus_008_jpg.jpg") center/cover;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.vr-platzhalter b{font-size:clamp(24px,3vw,34px);color:var(--gold2);font-weight:normal}
+.vr-platzhalter span:last-child{opacity:.85}
+.vr-play{width:78px;height:78px;border-radius:50%;border:3px solid var(--gold2);display:grid;place-items:center;margin-bottom:8px;background:rgba(0,0,0,.35)}
+.vr-play::before{content:"";margin-left:6px;border-left:24px solid var(--gold2);border-top:15px solid transparent;border-bottom:15px solid transparent}
+.vr-video{display:block;width:100%;max-width:980px;margin:0 auto;border-radius:14px;background:#000}
+.of-hinweis.hell{background:#fff;color:var(--text);border:1px solid var(--linie);border-left:4px solid var(--gold)}.of-hinweis.hell b{color:var(--text)}
 .of-hinweis{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--kohle);color:#fff;border-radius:12px;padding:22px 26px;margin-top:30px;border-left:4px solid var(--gold)}
 .of-hinweis b{display:block;font:normal 23px Georgia,serif;color:var(--gold2)}.of-hinweis p{margin:4px 0 0;opacity:.85}
 @media(max-width:1000px){.of-ablauf{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px}.of-fuer{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -379,7 +387,7 @@ footer a:hover{color:var(--gold2)}
   <div class="wrap kopf">
     <a class="marke" href="#start"><img width="611" height="606" src="img/knappen_bild2_png.jpg" alt="Logo Knappenverein Walsum"><div><b>Knappenverein Walsum</b><span>seit 2003 · Duisburg</span></div></a>
     <nav class="haupt" id="nav">
-      <a href="#start">Start</a><a href="#ueber-uns">Über uns</a><a href="#museum">Museum</a><a href="#aktuelles">Aktuelles</a><a href="#termine">Termine</a><a href="#geschichte">Geschichte</a><a href="#online">Online-Führung</a><a href="#kontakt">Kontakt</a>
+      <a href="#start">Start</a><a href="#ueber-uns">Über uns</a><a href="#museum">Museum</a><a href="#aktuelles">Aktuelles</a><a href="#termine">Termine</a><a href="#geschichte">Geschichte</a><a href="#kontakt">Kontakt</a>
       <a class="knopf gold" href="#besuch">Besuch anmelden</a>
     </nav>
     <button class="menuknopf" id="menuknopf" aria-label="Menü öffnen" aria-expanded="false">☰</button>
@@ -417,7 +425,7 @@ footer a:hover{color:var(--gold2)}
     <div class="kopfzeile"><div><div class="kicker">Entdecken</div><h2>Was Sie bei uns erleben</h2></div><p>Ausstellungen, Führungen und Begegnung – im Knappenheim wird Bergbaugeschichte greifbar.</p></div>
     <div class="karten">
       <div class="karte"><img width="800" height="600" src="img/knappen_haus_025_jpg.jpg" alt="Modelle Strebausbau"><div class="in"><h3>Museum „Knappenheim“</h3><p>Uniformen, Grubenlampen und Modelle aus dem Strebbau – feste und wechselnde Ausstellungen.</p><a href="#museum">Zum Museum →</a></div></div>
-      <div class="karte"><img width="800" height="600" src="img/knappen_haus_020_jpg.jpg" alt="Bergmann in Uniform"><div class="in"><h3>Führungen für Gruppen</h3><p>Für Vereine, Firmen, Familien, Schulklassen und KITA-Gruppen mit 10 bis 20 Personen – Termine nach Absprache.</p><a href="#besuch">Termin anfragen →</a> <a href="#online" style="margin-left:14px">oder online →</a></div></div>
+      <div class="karte"><img width="800" height="600" src="img/knappen_haus_020_jpg.jpg" alt="Bergmann in Uniform"><div class="in"><h3>Führungen für Gruppen</h3><p>Für Vereine, Firmen, Familien, Schulklassen und KITA-Gruppen mit 10 bis 20 Personen – Termine nach Absprache.</p><a href="#besuch">Termin anfragen →</a></div></div>
       <div class="karte"><img width="1053" height="777" src="img/knappen_geschichte_291105_216947471711883_453569040_o_jpg.jpg" alt="Schachtanlage Walsum historisch"><div class="in"><h3>Geschichte des Bergwerks</h3><p>Die Schachtanlage Walsum in historischen Bildern – vom Haupteingang bis unter Tage.</p><a href="#geschichte">Zur Geschichte →</a></div></div>
     </div>
   </div></section>
@@ -497,7 +505,7 @@ footer a:hover{color:var(--gold2)}
       </tbody></table>
     </div>
     <div class="galerie" data-galerie="haus"><button data-g="haus" data-i="0" aria-label="Bild 1 vergrößern"><img width="800" height="494" src="img/knappen_haus_1_og_vorraum_jpg.jpg" alt=""></button><button data-g="haus" data-i="1" aria-label="Bild 2 vergrößern"><img width="769" height="600" src="img/knappen_haus_008_jpg.jpg" alt=""></button><button data-g="haus" data-i="2" aria-label="Bild 3 vergrößern"><img width="543" height="800" src="img/knappen_haus_001_jpg.jpg" alt=""></button><button data-g="haus" data-i="3" aria-label="Bild 4 vergrößern"><img width="800" height="600" src="img/knappen_haus_020_jpg.jpg" alt=""></button><button data-g="haus" data-i="4" aria-label="Bild 5 vergrößern"><img width="782" height="600" src="img/knappen_haus_017_jpg.jpg" alt=""></button><button data-g="haus" data-i="5" aria-label="Bild 6 vergrößern"><img width="751" height="600" src="img/knappen_haus_014_jpg.jpg" alt=""></button><button data-g="haus" data-i="6" aria-label="Bild 7 vergrößern"><img width="582" height="800" src="img/knappen_haus_019_jpg.jpg" alt=""></button><button data-g="haus" data-i="7" aria-label="Bild 8 vergrößern"><img width="763" height="600" src="img/knappen_haus_015_jpg.jpg" alt=""></button><button data-g="haus" data-i="8" aria-label="Bild 9 vergrößern"><img width="759" height="600" src="img/knappen_haus_018_jpg.jpg" alt=""></button><button data-g="haus" data-i="9" aria-label="Bild 10 vergrößern"><img width="800" height="600" src="img/knappen_haus_024_jpg.jpg" alt=""></button><button data-g="haus" data-i="10" aria-label="Bild 11 vergrößern"><img width="800" height="600" src="img/knappen_haus_025_jpg.jpg" alt=""></button><button data-g="haus" data-i="11" aria-label="Bild 12 vergrößern"><img width="800" height="600" src="img/knappen_haus_023_jpg.jpg" alt=""></button><button data-g="haus" data-i="12" aria-label="Bild 13 vergrößern"><img width="508" height="800" src="img/021_1_jpg.jpg" alt=""></button><button data-g="haus" data-i="13" aria-label="Bild 14 vergrößern"><img width="600" height="800" src="img/022_jpg.jpg" alt=""></button><button data-g="haus" data-i="14" aria-label="Bild 15 vergrößern"><img width="800" height="405" src="img/knappen_haus_tafel_jpg.jpg" alt=""></button></div>
-    <div class="knoepfe" style="margin-top:30px"><a class="knopf gold" href="#besuch">Besuch anmelden</a><a class="knopf dunkel" href="#gaestebuch">Gästebuch</a></div>
+    <div class="knoepfe" style="margin-top:30px"><a class="knopf gold" href="#besuch">Besuch anmelden</a><a class="knopf dunkel" href="#rundgang">▶ Video-Rundgang</a><a class="knopf dunkel" href="#gaestebuch">Gästebuch</a></div>
   </div></section>
 </div>
 
@@ -585,76 +593,42 @@ footer a:hover{color:var(--gold2)}
       <div><button class="knopf gold" type="button" data-senden="">Anfrage senden</button></div>
       <div class="klein" style="align-self:center">* Pflichtfelder</div>
     </form>
-    <div class="of-hinweis"><div><b>Sie können nicht kommen?</b><p>Wir kommen zu Ihnen – per Video, live aus dem Knappenheim.</p></div><a class="knopf gold" href="#online">Zur Online-Führung</a></div>
+    <div class="of-hinweis"><div><b>Sie können nicht kommen?</b><p>Bald gibt es unseren Rundgang durch das Knappenheim als Video.</p></div><a class="knopf gold" href="#rundgang">Zum Video-Rundgang</a></div>
   </div></section>
 </div>
 
-<!-- ONLINE-FÜHRUNG (Andreas 08.12.) -->
-<div class="seite" id="online">
-  <div class="seitenkopf" style="--bild:url('img/knappen_haus_008_jpg.jpg')"><div class="wrap"><div class="pfad"><a href="#start">Start</a> › Online-Führung</div><h1>Einfahrt live aus dem Knappenheim</h1><p>Sie können nicht nach Walsum kommen? Dann kommen wir zu Ihnen – per Video. Ein Vereinsmitglied führt Sie live durch unser Museum und beantwortet Ihre Fragen.</p></div></div>
+<!-- VIDEO-RUNDGANG (Andreas 08.12.: keine Live-Führung, stattdessen Video zum späteren Hochladen) -->
+<div class="seite" id="rundgang">
+  <div class="seitenkopf" style="--bild:url('img/knappen_haus_008_jpg.jpg')"><div class="wrap"><div class="pfad"><a href="#start">Start</a> › <a href="#museum">Museum</a> › Video-Rundgang</div><h1>Das Knappenheim im Video</h1><p>Sie können nicht nach Walsum kommen? Bald zeigen wir Ihnen unser Museum im Video – zum Anschauen, wann und wo Sie möchten.</p></div></div>
   <section class="band"><div class="wrap">
-    <div class="kopfzeile"><div><div class="kicker">So läuft es ab</div><h2>Rund 45 bis 60 Minuten unter Tage</h2></div><p>Sie sitzen bequem im Klassenzimmer, im Gemeinschaftsraum oder zu Hause – wir sind live im Knappenheim.</p></div>
+    <!-- Sobald das Video fertig ist: Datei als video/rundgang.mp4 ablegen und den Platzhalter ersetzen durch
+         <video class="vr-video" controls preload="none" poster="img/knappen_haus_008_jpg.jpg"><source src="video/rundgang.mp4" type="video/mp4"></video> -->
+    <div class="vr-platzhalter" role="img" aria-label="Video folgt in Kürze">
+      <span class="vr-play" aria-hidden="true"></span>
+      <b class="serif">Video folgt in Kürze</b>
+      <span>Wir drehen gerade unseren Rundgang durch das Knappenheim.</span>
+    </div>
+    <div class="kopfzeile" style="margin-top:46px"><div><div class="kicker">Geplant</div><h2>Das erwartet Sie im Video</h2></div><p>Ein Rundgang durch unser Museum, erzählt von unseren Mitgliedern.</p></div>
     <ol class="of-ablauf">
-      <li><span>1</span><b>Glück auf!</b><p>Begrüßung mit den Schlägen der Schachtglocke – so begann jede Seilfahrt.</p></li>
-      <li><span>2</span><b>Einfahrt in 3D</b><p>Gemeinsam fahren wir mit dem Förderkorb in den Schacht – bis zur 5. Sohle auf 913 Metern.</p></li>
-      <li><span>3</span><b>Live im Museum</b><p>Grubenlampen, Uniformen, Werkzeug und Modelle aus dem Strebbau – mit der Kamera ganz nah.</p></li>
-      <li><span>4</span><b>Ihre Fragen</b><p>Fragen Sie per Mikrofon oder im Chat – unsere Mitglieder erzählen, wie es auf Walsum war.</p></li>
-      <li><span>5</span><b>Ausfahrt</b><p>Zum Abschied ein herzliches „Glück auf“ – und vielleicht sehen wir uns bald im Knappenheim.</p></li>
+      <li><span>1</span><b>Glück auf!</b><p>Begrüßung im Knappenheim an der Teutonenstraße.</p></li>
+      <li><span>2</span><b>Einfahrt</b><p>Mit dem Förderkorb hinab – bis zur 5. Sohle auf 913 Metern.</p></li>
+      <li><span>3</span><b>Unser Museum</b><p>Grubenlampen, Uniformen, Werkzeug und Modelle aus dem Strebbau – ganz nah.</p></li>
+      <li><span>4</span><b>Erinnerungen</b><p>Mitglieder erzählen, wie es auf dem Bergwerk Walsum war.</p></li>
+      <li><span>5</span><b>Glück auf!</b><p>Zum Abschied – und eine Einladung ins Knappenheim.</p></li>
     </ol>
   </div></section>
   <section class="band dunkel"><div class="wrap">
-    <div class="kopfzeile"><div><div class="kicker">Für wen?</div><h2>Ideal für Gruppen, die nicht reisen können</h2></div></div>
+    <div class="kopfzeile"><div><div class="kicker">Gut geeignet für</div><h2>Zum Anschauen, wo Sie gerade sind</h2></div></div>
     <div class="of-fuer">
-      <div><b>Schulklassen</b><p>Ruhrgebiet, Kohle und Strukturwandel im Unterricht – auch weit über Duisburg hinaus.</p></div>
+      <div><b>Schulklassen</b><p>Im Unterricht zeigen – Ruhrgebiet, Kohle und Strukturwandel.</p></div>
       <div><b>Senioren­einrichtungen</b><p>Erinnerungen an die Zechenzeit, groß auf Leinwand oder Fernseher.</p></div>
       <div><b>Ehemalige Walsumer</b><p>Wer weggezogen ist, sieht „seine“ Zeche und sein Museum wieder.</p></div>
-      <div><b>Vereine und Firmen</b><p>Ein besonderer Programmpunkt für Feiern, Treffen und Veranstaltungen.</p></div>
+      <div><b>Zu Hause</b><p>Einfach so – zum Anschauen und Weitererzählen.</p></div>
     </div>
   </div></section>
-  <section class="band"><div class="wrap kt">
-    <div class="of-info">
-      <div class="of-box"><h3>Was Sie brauchen</h3><ul>
-        <li>Laptop, Tablet oder einen großen Bildschirm bzw. Beamer mit Lautsprecher</li>
-        <li>eine stabile Internetverbindung</li>
-        <li>den Link zur Führung – den schicken wir Ihnen per E-Mail</li>
-      </ul></div>
-      <div class="of-box"><h3>Termin und Kosten</h3><ul>
-        <li>Termine nach Absprache, auch vormittags für Schulen</li>
-        <li>Kosten: auf Spendenbasis</li>
-        <li>Teilnehmerzahl: so viele, wie vor Ihren Bildschirm passen</li>
-      </ul></div>
-      <div class="kt-mitglied"><b class="serif">Schon mal reinschauen?</b><p>Unsere Einfahrt in 3D können Sie jederzeit selbst ausprobieren.</p><a class="knopf gold" href="index.html">▶ Einfahrt in 3D ansehen</a></div>
-    </div>
-    <form class="gb-form kt-form" data-kt="">
-      <h3>Online-Führung anfragen</h3>
-      <div class="kt-anliegen" role="radiogroup" aria-label="Über welches Programm?">
-        <label><input type="radio" name="of-pf" value="Zoom" checked=""><span>Zoom</span></label>
-        <label><input type="radio" name="of-pf" value="Microsoft Teams"><span>Microsoft Teams</span></label>
-        <label><input type="radio" name="of-pf" value="Jitsi"><span>Jitsi</span></label>
-        <label><input type="radio" name="of-pf" value="egal"><span>Egal</span></label>
-      </div>
-      <div class="kt-zwei">
-        <div class="feld"><label for="o-vn">Vorname *</label><input id="o-vn" required="" autocomplete="given-name"></div>
-        <div class="feld"><label for="o-nn">Nachname *</label><input id="o-nn" required="" autocomplete="family-name"></div>
-      </div>
-      <div class="kt-zwei">
-        <div class="feld"><label for="o-em">E-Mail *</label><input id="o-em" type="email" required="" autocomplete="email"></div>
-        <div class="feld"><label for="o-tel">Telefon <small>(freiwillig)</small></label><input id="o-tel" type="tel" autocomplete="tel"></div>
-      </div>
-      <div class="kt-zwei">
-        <div class="feld"><label for="o-gr">Gruppe / Einrichtung *</label><input id="o-gr" required="" placeholder="z. B. Klasse 4b, Grundschule …"></div>
-        <div class="feld"><label for="o-anz">Teilnehmer, ungefähr</label><input id="o-anz" type="number" min="1" step="1" inputmode="numeric" placeholder="z. B. 25"></div>
-      </div>
-      <div class="kt-zwei">
-        <div class="feld"><label for="o-dat">Wunschtermin *</label><input id="o-dat" type="date" required=""></div>
-        <div class="feld"><label for="o-uhr">Tageszeit</label><select id="o-uhr"><option value="">egal</option><option>Vormittags</option><option>Nachmittags</option><option>Abends</option></select></div>
-      </div>
-      <div class="feld"><label for="o-msg">Nachricht</label><textarea id="o-msg" rows="4" maxlength="2000" placeholder="Worauf sollen wir besonders eingehen?"></textarea></div>
-      <div class="gb-falle" aria-hidden="true"><label>Bitte leer lassen <input class="falle" id="o-web" tabindex="-1" autocomplete="off"></label></div>
-      <button class="knopf gold" type="submit">Anfrage senden</button>
-      <div class="kt-danke" role="status"><b class="serif">Glück auf und vielen Dank!</b><span>Ihre Anfrage ist beim Vorstand angekommen. Wir melden uns mit einem Terminvorschlag.</span></div>
-      <p class="klein">Ihre Angaben verwenden wir nur für die Online-Führung. Mehr dazu in der <a href="#datenschutz">Datenschutzerklärung</a>.</p>
-    </form>
+  <section class="band"><div class="wrap">
+    <div class="of-hinweis"><div><b>Bis dahin: Fahren Sie in 3D ein</b><p>Unsere Einfahrt in den Schacht können Sie schon jetzt erleben.</p></div><a class="knopf gold" href="index.html">▶ Einfahrt in 3D</a></div>
+    <div class="of-hinweis hell"><div><b>Lieber persönlich?</b><p>Führungen im Knappenheim gibt es auf Anfrage für Gruppen von 10 bis 20 Personen.</p></div><a class="knopf gold" href="#besuch">Besuch anmelden</a></div>
   </div></section>
 </div>
 
@@ -780,17 +754,15 @@ footer a:hover{color:var(--gold2)}
     <p>Wir setzen keine Cookies, keine Besucherstatistik und keine Werbung ein.</p>
     <h3 style="margin:28px 0 10px">4. Kontakt, Besuchsanfrage und E-Mail</h3>
     <p>Wenn Sie uns über ein Formular, per E-Mail oder Telefon schreiben, verwenden wir Ihre Angaben nur, um Ihre Anfrage zu beantworten oder Ihren Museumsbesuch zu planen (Art. 6 Abs. 1 lit. b und f DSGVO). Wir geben sie nicht weiter und löschen sie, sobald die Anfrage erledigt ist.</p>
-    <h3 style="margin:28px 0 10px">5. Online-Führung</h3>
-    <p>Für eine Online-Führung verwenden wir Ihre Angaben aus der Anfrage, um den Termin abzustimmen und Ihnen den Zugangslink zu schicken (Art. 6 Abs. 1 lit. b DSGVO). Die Führung läuft über das Videoprogramm, das wir mit Ihnen vereinbaren (z. B. Zoom, Microsoft Teams oder Jitsi); dabei gelten zusätzlich die Datenschutzhinweise des jeweiligen Anbieters, und je nach Anbieter können Daten auch außerhalb der EU verarbeitet werden. Kamera und Mikrofon können Sie jederzeit ausschalten. Wir zeichnen die Führung nicht auf.</p>
-    <h3 style="margin:28px 0 10px">6. Gästebuch</h3>
+    <h3 style="margin:28px 0 10px">5. Gästebuch</h3>
     <p>Ihr Name, Ihr Wohnort (falls angegeben) und Ihr Eintrag werden nach Freigabe durch den Vorstand auf dieser Seite veröffentlicht (Art. 6 Abs. 1 lit. a DSGVO). Sie können die Löschung Ihres Eintrags jederzeit verlangen.</p>
-    <h3 style="margin:28px 0 10px">7. Mitgliedschaft</h3>
+    <h3 style="margin:28px 0 10px">6. Mitgliedschaft</h3>
     <p>Die Daten aus dem Aufnahmeantrag verwenden wir nur zur Verwaltung der Mitgliedschaft (Art. 6 Abs. 1 lit. b DSGVO) und löschen sie nach dem Austritt, soweit keine gesetzlichen Aufbewahrungsfristen bestehen.</p>
-    <h3 style="margin:28px 0 10px">8. Fotos von Veranstaltungen</h3>
+    <h3 style="margin:28px 0 10px">7. Fotos von Veranstaltungen</h3>
     <p>Auf unserer Seite zeigen wir Fotos aus dem Vereinsleben. Wenn Sie auf einem Bild zu sehen sind und es entfernt haben möchten, genügt eine kurze Nachricht an den Vorstand.</p>
-    <h3 style="margin:28px 0 10px">9. Facebook</h3>
+    <h3 style="margin:28px 0 10px">8. Facebook</h3>
     <p>Wir verlinken auf unsere Facebook-Seite. Erst wenn Sie den Link anklicken, gelangen Sie zu Facebook (Meta Platforms Ireland Ltd.); vorher werden keine Daten an Facebook übertragen. Für unsere Facebook-Seite sind wir gemeinsam mit Meta verantwortlich (Art. 26 DSGVO); Einzelheiten finden Sie in der Datenschutzrichtlinie von Meta.</p>
-    <h3 style="margin:28px 0 10px">10. Ihre Rechte</h3>
+    <h3 style="margin:28px 0 10px">9. Ihre Rechte</h3>
     <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung, auf Datenübertragbarkeit und auf Widerspruch (Art. 15–21 DSGVO). Eine erteilte Einwilligung können Sie jederzeit widerrufen. Eine formlose Nachricht an <a href="mailto:vorstand@walsumer-knappen.de">vorstand@walsumer-knappen.de</a> genügt.</p>
     <p>Sie können sich außerdem bei der Aufsichtsbehörde beschweren: Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen, Kavalleriestraße 2–4, 40213 Düsseldorf.</p>
     <p class="klein" style="margin-top:28px">Stand: Dezember 2026</p>
@@ -801,7 +773,7 @@ footer a:hover{color:var(--gold2)}
 <footer><div class="wrap">
   <div class="fuss">
     <div><a class="marke" href="#start"><img width="611" height="606" src="img/knappen_bild2_png.jpg" alt=""><div><b>Knappenverein Walsum 2003 e.V.</b></div></a><div class="glueckauf">Glück auf!</div></div>
-    <div><h5>Besuchen</h5><ul><li>Teutonenstr. 11–13</li><li>47178 Duisburg</li><li><a href="#besuch">Führungen nur auf Anfrage</a></li><li><a href="#online">Online-Führung</a></li></ul></div>
+    <div><h5>Besuchen</h5><ul><li>Teutonenstr. 11–13</li><li>47178 Duisburg</li><li><a href="#besuch">Führungen nur auf Anfrage</a></li><li><a href="#rundgang">Video-Rundgang</a></li></ul></div>
     <div><h5>Kontakt</h5><ul><li>Telefon 0203 4799840</li><li>vorstand@walsumer-knappen.de</li><li><a href="#kontakt">Kontaktformular</a></li><li><a href="https://www.facebook.com/knappenverein.walsum" target="_blank" rel="noopener" data-fb=""><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path fill="currentColor" d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"></path></svg>Facebook: Knappenverein Walsum</a></li></ul></div>
     <div><h5>Verein</h5><ul><li><a href="#vorstand">Vorstand</a></li><li><a href="#steigerlied">Steigerlied</a></li><li><a href="#gaestebuch">Gästebuch</a></li><li><a href="#mitglied">Aufnahmeantrag</a></li><li><a href="#partner">Partner</a></li></ul></div>
   </div>
@@ -928,8 +900,8 @@ document.querySelectorAll('[data-form]').forEach(f => f.querySelector('[data-sen
 /* Menü + Seitenwechsel */
 const nav = document.getElementById('nav'), mk = document.getElementById('menuknopf');
 mk.addEventListener('click', () => { const auf = nav.classList.toggle('auf'); mk.setAttribute('aria-expanded', auf); });
-const SEITEN = ['start','ueber-uns','vorstand','museum','aktuelles','termine','geschichte','steigerlied','besuch','online','gaestebuch','kontakt','mitglied','partner','impressum','datenschutz'];
-const HAUPT = {vorstand:'ueber-uns',mitglied:'kontakt',gaestebuch:'museum',steigerlied:'geschichte',partner:'',impressum:'',datenschutz:''};
+const SEITEN = ['start','ueber-uns','vorstand','museum','aktuelles','termine','geschichte','steigerlied','besuch','rundgang','gaestebuch','kontakt','mitglied','partner','impressum','datenschutz'];
+const HAUPT = {rundgang:'museum',vorstand:'ueber-uns',mitglied:'kontakt',gaestebuch:'museum',steigerlied:'geschichte',partner:'',impressum:'',datenschutz:''};
 const route = () => {
   let h = location.hash.slice(1); if (!SEITEN.includes(h)) h = 'start';
   document.querySelectorAll('.seite').forEach(s => s.classList.toggle('zeigen', s.id === h));
