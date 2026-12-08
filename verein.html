@@ -136,6 +136,14 @@ html:not(.js){scroll-padding-top:130px}
 .buehne::before{content:"";position:absolute;inset:0;z-index:-2;background:url("img/knappen_166942_315044111857075_1780302948_n_jpg.jpg") center 30%/cover no-repeat;transform-origin:50% 35%;animation:kenburns 28s ease-in-out infinite alternate}
 .buehne::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,12,14,.5) 0%,rgba(10,12,14,.12) 38%,rgba(10,12,14,.9) 100%)}
 @media(max-width:640px){.buehne{min-height:0;padding-top:calc(70vw - 20px);background:#0b0c0e}.buehne .wrap{padding-bottom:40px}.buehne h1{font-size:34px}.buehne::before{background-position:center 0;background-size:110% auto;background-color:#0b0c0e;transform-origin:50% 20%}.buehne::after{background:linear-gradient(180deg,rgba(10,12,14,.35) 0,rgba(10,12,14,0) 40px,rgba(10,12,14,0) 50vw,rgba(10,12,14,.95) 74vw,#0b0c0e 100%)}}
+/* Andreas 08.12.: Schriftzug läuft langsam von unten hoch, bis „Glück auf“ oben steht */
+.buehne{align-items:flex-start}
+.buehne .wrap{padding-top:64px}
+html.js .buehne .wrap>*{animation:none}
+html.js .buehne .wrap{animation:abspann 12s cubic-bezier(.3,.2,.4,1) .4s both}
+@keyframes abspann{0%{transform:translateY(105vh)}100%{transform:none}}
+@media(max-width:640px){.buehne .wrap{padding-top:0}html.js .buehne .wrap{animation-name:abspannklein}@keyframes abspannklein{0%{transform:translateY(105vh)}100%{transform:none}}}
+@media(prefers-reduced-motion:reduce){html.js .buehne .wrap{animation:none}}
 @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.15) translateY(-1.5%)}}
 .buehne .wrap>*{animation:hoch .9s cubic-bezier(.2,.7,.2,1) both}
 .buehne .wrap>:nth-child(2){animation-delay:.15s}.buehne .wrap>:nth-child(3){animation-delay:.3s}.buehne .wrap>:nth-child(4){animation-delay:.45s}
