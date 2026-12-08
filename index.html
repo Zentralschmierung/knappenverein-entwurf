@@ -133,9 +133,13 @@ html.js .tafel.da{opacity:1;transform:none}
 .knopf.rand{border-color:#ffffff88;color:#fff}
 .knopf.rand:hover{border-color:#fff}
 .fuss{position:relative;z-index:6;background:#070708;color:#7d8288;text-align:center;font-size:13px;padding:22px}
-.autofahrt{position:fixed;left:14px;bottom:14px;z-index:60;background:rgba(11,12,14,.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;border:1px solid var(--gold);border-radius:22px;padding:9px 16px;font:600 13px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:.5px;cursor:pointer}
+.steuer{position:fixed;left:14px;bottom:14px;z-index:60;display:flex;gap:8px}
+.autofahrt{background:rgba(11,12,14,.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;border:1px solid var(--gold);border-radius:22px;padding:9px 16px;font:600 13px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:.5px;cursor:pointer}
 .autofahrt.aus{background:var(--gold);color:#111}
-html:not(.js) .autofahrt{display:none}
+html:not(.js) .steuer{display:none}
+.vollbild{display:none;align-items:center;gap:7px}
+.vollbild svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2}
+.kann-vollbild .vollbild{display:inline-flex}
 .entwurf{position:fixed;right:12px;bottom:12px;z-index:60;background:#c9a227;color:#111;font:700 12px/1 system-ui,sans-serif;padding:7px 12px;border-radius:3px;letter-spacing:1px}
 @media(prefers-reduced-motion:reduce){html.js .tafel{opacity:1;transform:none}.runter i::after{animation:none}}
 </style>
@@ -368,7 +372,7 @@ html:not(.js) .autofahrt{display:none}
 </section>
 <div class="fuss">Knappenverein Walsum 2003 e.V. · Teutonenstr. 11–13 · 47178 Duisburg · <a href="https://www.facebook.com/knappenverein.walsum" target="_blank" rel="noopener" data-fb>Facebook</a> · <a href="verein.html#impressum">Impressum</a> · <a href="verein.html#datenschutz">Datenschutz</a></div>
 <div class="entwurf">ENTWURF</div>
-<button id="autofahrt" class="autofahrt" type="button">❚❚  Fahrt anhalten</button>
+<div class="steuer"><button id="autofahrt" class="autofahrt" type="button">❚❚  Fahrt anhalten</button><button id="vollbild" class="autofahrt vollbild" type="button" aria-label="Vollbild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Vollbild</span></button></div>
 
 <script>
 /* Tafeln einblenden, Grubenlampe, Zähler – ohne 3D-Bibliothek */
@@ -410,7 +414,7 @@ html:not(.js) .autofahrt{display:none}
   const tempo = () => { const m = document.querySelector('main'); return Math.max(40, (m.offsetTop + m.offsetHeight - innerHeight) / dauer); };
   const zeigKnopf = () => { knopf.textContent = an ? '❚❚  Fahrt anhalten' : '▶  Automatisch einfahren'; knopf.classList.toggle('aus', !an); };
   const selbst = () => { pause = performance.now() + 4000; };
-  ['wheel', 'touchstart', 'touchmove', 'keydown', 'mousedown'].forEach(ev => addEventListener(ev, e => { if (e.target === knopf) return; selbst(); }, {passive:true}));
+  ['wheel', 'touchstart', 'touchmove', 'keydown', 'mousedown'].forEach(ev => addEventListener(ev, e => { if (e.target === knopf || (e.target.closest && e.target.closest('#vollbild'))) return; selbst(); }, {passive:true}));
   knopf.addEventListener('click', () => { an = !an; pause = performance.now() + (an ? 300 : 0); zeigKnopf(); });
   const fahrt = t => {
     const dt = Math.min(.1, (t - letzt) / 1000); letzt = t;
@@ -423,6 +427,18 @@ html:not(.js) .autofahrt{display:none}
     requestAnimationFrame(fahrt);
   };
   zeigKnopf(); requestAnimationFrame(fahrt);
+
+  /* Vollbild (Andreas 08.12.) – nur wenn der Browser es kann (iPhone kann es nicht, iPad/PC/Android ja) */
+  const vb = document.getElementById('vollbild'), de = document.documentElement;
+  const vbAn = () => document.fullscreenElement || document.webkitFullscreenElement;
+  if (document.fullscreenEnabled || document.webkitFullscreenEnabled) de.classList.add('kann-vollbild');
+  const vbText = () => { vb.querySelector('span').textContent = vbAn() ? 'Vollbild beenden' : 'Vollbild';
+    vb.querySelector('path').setAttribute('d', vbAn() ? 'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5' : 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'); };
+  vb.addEventListener('click', () => {
+    if (vbAn()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else (de.requestFullscreen || de.webkitRequestFullscreen).call(de);
+  });
+  ['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => { vbText(); setTimeout(() => dispatchEvent(new Event('resize')), 150); }));
 
   document.querySelectorAll('.tk[data-datum]').forEach(k => { if (new Date(k.dataset.datum + 'T23:59') < new Date()) k.classList.add('vorbei'); });
   /* Bildansicht */
