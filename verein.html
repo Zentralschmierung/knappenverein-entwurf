@@ -661,7 +661,11 @@ const route = () => {
   window.scrollTo(0, 0);
 };
 window.addEventListener('hashchange', route);
+/* Andreas 08.12.: beim Öffnen immer Startseite oben – Unterseite nur, wenn man über einen Link der eigenen Seite kommt */
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+if (location.hash && !(document.referrer || '').startsWith(location.origin)) history.replaceState(null, '', location.pathname + location.search);
 route();
+window.scrollTo(0, 0);
 }
 </script>
 
