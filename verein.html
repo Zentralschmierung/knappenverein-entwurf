@@ -60,6 +60,35 @@ nav.haupt a.knopf{margin-left:8px;padding:10px 16px;color:#1a1a1a}
 .bericht[open] summary{border-bottom:1px solid var(--linie)}
 .b-inhalt{padding:22px}
 @media(max-width:640px){.bericht summary{flex-wrap:wrap;gap:6px 12px;padding:16px}.b-art{min-width:0;width:100%}.b-titel{flex:1 1 0}}
+.gb{display:grid;grid-template-columns:1fr 400px;gap:48px;align-items:start}
+.gb-kopf{display:flex;align-items:baseline;justify-content:space-between;border-bottom:2px solid var(--gold);padding-bottom:10px;margin-bottom:22px}
+.gb-zahl{font-size:14px;color:var(--grau);letter-spacing:1px;text-transform:uppercase}
+.gb-leer{text-align:center;padding:56px 20px;border:2px dashed var(--linie);border-radius:12px;color:var(--grau)}
+.gb-leer b{display:block;font-family:Georgia,serif;font-size:22px;color:var(--text);margin:12px 0 4px}
+.gb-eintrag{display:flex;gap:16px;background:#fff;border:1px solid var(--linie);border-radius:12px;padding:20px 22px;margin-bottom:16px;box-shadow:0 6px 18px rgba(0,0,0,.05);animation:gbrein .5s ease}
+@keyframes gbrein{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.gb-av{flex:0 0 48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--golddunkel));color:#fff;display:grid;place-items:center;font:600 20px Georgia,serif}
+.gb-meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-bottom:6px}
+.gb-meta b{font-size:17px}
+.gb-meta span{font-size:14px;color:var(--grau)}
+.gb-tag{font-size:12px!important;background:#f3ecd8;color:var(--golddunkel)!important;border-radius:20px;padding:2px 10px}
+.gb-text{white-space:pre-line;line-height:1.6}
+.gb-wartet{display:inline-block;margin-top:10px;font-size:13px;color:#8a5a00;background:#fff4d6;border-radius:4px;padding:3px 8px}
+.gb-form{position:sticky;top:110px;background:var(--kohle);color:#e8e4da;border-radius:14px;padding:28px;display:grid;gap:16px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.gb-form h3{font-family:Georgia,serif;font-weight:normal;font-size:24px;color:var(--gold2)}
+.gb-form .feld label{color:#e8e4da}
+.gb-form .feld small{font-weight:normal;color:#9aa0a6}
+.gb-form .feld input,.gb-form .feld select,.gb-form .feld textarea{background:#24282d;border-color:#3a4047;color:#fff}
+.gb-form .feld input:focus,.gb-form .feld select:focus,.gb-form .feld textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.gb-form .check{font-size:14px}
+.gb-form .check a,.gb-form .klein{color:#9aa0a6}
+.gb-form .klein{font-size:13px}
+.gb-gruesse{display:flex;flex-wrap:wrap;gap:8px}
+.gb-gruesse button{font:inherit;font-size:14px;border:1px solid var(--gold);background:transparent;color:var(--gold2);border-radius:20px;padding:6px 14px;cursor:pointer}
+.gb-gruesse button:hover{background:var(--gold);color:var(--kohle)}
+.gb-zeichen{align-self:flex-end;font-size:12px;color:#9aa0a6}
+.gb-falle{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media(max-width:900px){.gb{grid-template-columns:1fr}.gb-form{position:static;order:-1}}
 .seite{display:block}
 html.js .seite{display:none}
 html.js .seite.zeigen{display:block}
@@ -300,7 +329,7 @@ footer a:hover{color:var(--gold2)}
   <div class="leiste"><div class="wrap">
     <div class="f"><small>Museum</small><strong><a href="#museum">Knappenheim</a></strong></div>
     <div class="f"><small>Adresse</small><strong>Teutonenstr. 11–13, Duisburg</strong></div>
-    <div class="f"><small>Führungen</small><strong><a href="#besuch">Mo – Do nach Anmeldung</a></strong></div>
+    <div class="f"><small>Führungen</small><strong><a href="#besuch">Nur auf Anfrage</a></strong></div>
     <div class="f"><small>Aktuell</small><strong><a href="#termine">Terminplan 2027 ist online</a></strong></div>
   </div></div>
 
@@ -319,7 +348,7 @@ footer a:hover{color:var(--gold2)}
     <div class="kopfzeile"><div><div class="kicker">Entdecken</div><h2>Was Sie bei uns erleben</h2></div><p>Ausstellungen, Führungen und Begegnung – im Knappenheim wird Bergbaugeschichte greifbar.</p></div>
     <div class="karten">
       <div class="karte"><img width="800" height="600" src="img/knappen_haus_025_jpg.jpg" alt="Modelle Strebausbau"><div class="in"><h3>Museum „Knappenheim“</h3><p>Uniformen, Grubenlampen und Modelle aus dem Strebbau – feste und wechselnde Ausstellungen.</p><a href="#museum">Zum Museum →</a></div></div>
-      <div class="karte"><img width="800" height="600" src="img/knappen_haus_020_jpg.jpg" alt="Bergmann in Uniform"><div class="in"><h3>Führungen für Gruppen</h3><p>Für Vereine, Firmen, Familien, Schulklassen und KITA-Gruppen bis 20 Personen – Termine Montag bis Donnerstag.</p><a href="#besuch">Termin anfragen →</a></div></div>
+      <div class="karte"><img width="800" height="600" src="img/knappen_haus_020_jpg.jpg" alt="Bergmann in Uniform"><div class="in"><h3>Führungen für Gruppen</h3><p>Für Vereine, Firmen, Familien, Schulklassen und KITA-Gruppen mit 10 bis 20 Personen – Termine nach Absprache.</p><a href="#besuch">Termin anfragen →</a></div></div>
       <div class="karte"><img width="1053" height="777" src="img/knappen_geschichte_291105_216947471711883_453569040_o_jpg.jpg" alt="Schachtanlage Walsum historisch"><div class="in"><h3>Geschichte des Bergwerks</h3><p>Die Schachtanlage Walsum in historischen Bildern – vom Haupteingang bis unter Tage.</p><a href="#geschichte">Zur Geschichte →</a></div></div>
     </div>
   </div></section>
@@ -393,8 +422,8 @@ footer a:hover{color:var(--gold2)}
       <div class="text"><h2>Bergbau zum Anfassen</h2><p>Mit festen und wechselnden Ausstellungen nehmen wir Besucher mit auf eine Reise durch die Bergbau- und Bergwerksgeschichte in Duisburg. Führungen bieten wir für Bürger, Vereine, Firmen, Schulklassen und KITA-Gruppen an.</p></div>
       <table class="tab">
         <tbody><tr><td>Adresse</td><td>Teutonenstr. 11–13, 47178 Duisburg</td></tr>
-        <tr><td>Führungen</td><td>Montag bis Donnerstag, ab 10:00 oder ab 15:00 Uhr</td></tr>
-        <tr><td>Gruppen</td><td>bis 10 oder bis 20 Personen</td></tr>
+        <tr><td>Führungen</td><td>Nur auf Anfrage – den Termin stimmen wir mit Ihnen ab.</td></tr>
+        <tr><td>Gruppen</td><td>10 bis 20 Personen</td></tr>
         <tr><td>Anmeldung</td><td><a href="#besuch">online anfragen</a></td></tr>
       </tbody></table>
     </div>
@@ -469,17 +498,17 @@ footer a:hover{color:var(--gold2)}
 
 <!-- BESUCH -->
 <div class="seite" id="besuch">
-  <div class="seitenkopf" style="--bild:url('img/knappen_haus_020_jpg.jpg')"><div class="wrap"><div class="pfad"><a href="#start">Start</a> › Besuch anmelden</div><h1>Sie möchten unser Museum besichtigen?</h1><p>Hier können Sie einen Termin anfragen. Führungen bieten wir Montag bis Donnerstag an.</p></div></div>
+  <div class="seitenkopf" style="--bild:url('img/knappen_haus_020_jpg.jpg')"><div class="wrap"><div class="pfad"><a href="#start">Start</a> › Besuch anmelden</div><h1>Sie möchten unser Museum besichtigen?</h1><p>Führungen gibt es nur auf Anfrage. Nennen Sie uns Ihren Wunschtermin – wir melden uns und stimmen ihn mit Ihnen ab.</p></div></div>
   <section class="band"><div class="wrap" style="max-width:900px">
     <form class="formular" data-form="">
       <div class="feld"><label for="b-vn">Vorname *</label><input id="b-vn" required=""></div>
       <div class="feld"><label for="b-nn">Nachname *</label><input id="b-nn" required=""></div>
       <div class="feld"><label for="b-em">E-Mail *</label><input id="b-em" type="email" required=""></div>
       <div class="feld"><label for="b-tel">Telefon *</label><input id="b-tel" type="tel" required=""></div>
-      <div class="feld"><label for="b-gr">Größe der Gruppe *</label><select id="b-gr" required=""><option value="">auswählen</option><option>Bis 10 Personen</option><option>Bis 20 Personen</option></select></div>
+      <div class="feld"><label for="b-gr">Anzahl Personen (10 bis 20) *</label><input id="b-gr" type="number" min="10" max="20" step="1" required="" inputmode="numeric" placeholder="z. B. 15"></div>
       <div class="feld"><label for="b-pk">Personenkreis *</label><select id="b-pk" required=""><option value="">auswählen</option><option>Erwachsene</option><option>Kinder</option><option>Gemischt</option><option>Schulklasse</option></select></div>
-      <div class="feld"><label for="b-dat">Terminwunsch (nur Mo – Do) *</label><input id="b-dat" type="date" required=""></div>
-      <div class="feld"><label for="b-uhr">Uhrzeit *</label><select id="b-uhr" required=""><option value="">auswählen</option><option>Ab 10:00 Uhr</option><option>Ab 15:00 Uhr</option></select></div>
+      <div class="feld"><label for="b-dat">Wunschtermin *</label><input id="b-dat" type="date" required=""></div>
+      <div class="feld"><label for="b-uhr">Tageszeit</label><select id="b-uhr"><option value="">egal</option><option>Vormittags</option><option>Nachmittags</option><option>Abends</option></select></div>
       <div class="feld voll"><label for="b-wir">Wir sind</label><select id="b-wir"><option value="">auswählen</option><option>Verein</option><option>Firma</option><option>Privatpersonen</option></select></div>
       <div class="feld voll"><label for="b-msg">Nachricht *</label><textarea id="b-msg" required="">Wir möchten gerne das Museum besichtigen und bitten um einen Termin.</textarea></div>
       <p class="klein voll" style="margin:0">Ihre Angaben verwenden wir nur für Ihre Anfrage. Mehr dazu in der <a href="#datenschutz">Datenschutzerklärung</a>.</p>
@@ -492,18 +521,34 @@ footer a:hover{color:var(--gold2)}
 
 <!-- GÄSTEBUCH -->
 <div class="seite" id="gaestebuch">
-  <div class="seitenkopf"><div class="wrap"><div class="pfad"><a href="#start">Start</a> › <a href="#museum">Museum</a> › Gästebuch</div><h1>Gästebuch</h1><p>Wir freuen uns über jeden Eintrag. Ein einfaches „Hallo“ lesen wir genauso gern wie eine Meinung, einen Rat oder freundliche Kritik.</p></div></div>
-  <section class="band"><div class="wrap" style="max-width:900px">
-    <form class="formular" data-form="">
-      <div class="feld"><label for="g-vn">Vorname</label><input id="g-vn"></div>
-      <div class="feld"><label for="g-nn">Nachname *</label><input id="g-nn" required=""></div>
-      <div class="feld voll"><label for="g-em">E-Mail</label><input id="g-em" type="email"></div>
-      <div class="feld voll"><label for="g-txt">Ihr Eintrag *</label><textarea id="g-txt" required=""></textarea></div>
-      <label class="check"><input type="checkbox" required="" id="g-ds"><span>Ich bin einverstanden, dass mein Name und mein Eintrag hier veröffentlicht werden (E-Mail-Adresse nicht). <a href="#datenschutz">Datenschutz</a> *</span></label>
-      <div class="meldung" role="status">Vorschau: Auf der echten Seite erscheint der Eintrag nach Freigabe hier.</div>
-      <div><button class="knopf gold" type="button" data-senden="">Eintragen</button></div>
+  <div class="seitenkopf" style="--bild:url('img/knappen_nacht.jpg')"><div class="wrap"><div class="pfad"><a href="#start">Start</a> › <a href="#museum">Museum</a> › Gästebuch</div><h1>Unser Gästebuch</h1><p>Ein einfaches „Glück auf“ lesen wir genauso gern wie Erinnerungen an die Zeche, eine Meinung zum Museum oder einen guten Rat.</p></div></div>
+  <section class="band"><div class="wrap gb">
+    <div class="gb-liste">
+      <div class="gb-kopf"><h2>Einträge</h2><span class="gb-zahl" id="gbZahl">0 Einträge</span></div>
+      <div id="gbEintraege"></div>
+      <div class="gb-leer" id="gbLeer">
+        <svg viewBox="0 0 64 64" width="58" height="58" aria-hidden="true"><path d="M20 8h24l-4 10H24z" fill="#c9a227"></path><rect x="22" y="18" width="20" height="28" rx="4" fill="#2b3036"></rect><circle cx="32" cy="32" r="7" fill="#e3c25a"></circle><path d="M26 46h12v6H26z" fill="#2b3036"></path><path d="M32 52v6" stroke="#2b3036" stroke-width="3"></path></svg>
+        <b>Noch keine Einträge</b>
+        <p>Schreiben Sie den ersten – wir freuen uns darauf!</p>
+      </div>
+    </div>
+    <form class="gb-form" data-gb="">
+      <h3>Ins Gästebuch schreiben</h3>
+      <div class="gb-gruesse" aria-label="Gruß einfügen">
+        <button type="button" data-gruss="Glück auf! ">Glück auf!</button>
+        <button type="button" data-gruss="Ein toller Museumsbesuch – vielen Dank für die Führung! ">Toller Museumsbesuch</button>
+        <button type="button" data-gruss="Ich habe selbst auf Walsum eingefahren und erinnere mich gern. ">Ich war auf Walsum</button>
+      </div>
+      <div class="feld"><label for="g-name">Ihr Name *</label><input id="g-name" required="" maxlength="60" autocomplete="name"></div>
+      <div class="feld"><label for="g-ort">Wohnort <small>(freiwillig)</small></label><input id="g-ort" maxlength="40" autocomplete="address-level2"></div>
+      <div class="feld"><label for="g-rolle">Ich bin … <small>(freiwillig)</small></label><select id="g-rolle"><option value="">bitte wählen</option><option>Museumsbesucher</option><option>Ehemaliger Bergmann</option><option>Mitglied</option><option>Gast bei einer Feier</option><option>Freund des Vereins</option></select></div>
+      <div class="feld"><label for="g-txt">Ihr Eintrag *</label><textarea id="g-txt" required="" maxlength="800" rows="5"></textarea><span class="gb-zeichen" id="gbZeichen">0 / 800</span></div>
+      <div class="gb-falle" aria-hidden="true"><label>Bitte leer lassen <input id="g-web" tabindex="-1" autocomplete="off"></label></div>
+      <label class="check"><input type="checkbox" required="" id="g-ds"><span>Mein Name, Wohnort und Eintrag dürfen hier veröffentlicht werden. <a href="#datenschutz">Datenschutz</a> *</span></label>
+      <button class="knopf gold" type="submit">Eintrag absenden</button>
+      <div class="meldung" role="status" id="gbMeldung">Vielen Dank! Ihr Eintrag erscheint nach Freigabe durch den Vorstand.</div>
+      <p class="klein">Einträge werden vor der Veröffentlichung vom Vorstand gelesen. Ihre Angaben werden nicht weitergegeben.</p>
     </form>
-    <p class="klein" style="margin-top:20px">Noch keine Einträge – schreiben Sie den ersten!</p>
   </div></section>
 </div>
 
@@ -588,7 +633,7 @@ footer a:hover{color:var(--gold2)}
     <h3 style="margin:28px 0 10px">4. Kontakt, Besuchsanfrage und E-Mail</h3>
     <p>Wenn Sie uns über ein Formular, per E-Mail oder Telefon schreiben, verwenden wir Ihre Angaben nur, um Ihre Anfrage zu beantworten oder Ihren Museumsbesuch zu planen (Art. 6 Abs. 1 lit. b und f DSGVO). Wir geben sie nicht weiter und löschen sie, sobald die Anfrage erledigt ist.</p>
     <h3 style="margin:28px 0 10px">5. Gästebuch</h3>
-    <p>Ihr Name und Ihr Eintrag werden nach Freigabe auf dieser Seite veröffentlicht, Ihre E-Mail-Adresse nicht (Art. 6 Abs. 1 lit. a DSGVO). Sie können die Löschung Ihres Eintrags jederzeit verlangen.</p>
+    <p>Ihr Name, Ihr Wohnort (falls angegeben) und Ihr Eintrag werden nach Freigabe durch den Vorstand auf dieser Seite veröffentlicht (Art. 6 Abs. 1 lit. a DSGVO). Sie können die Löschung Ihres Eintrags jederzeit verlangen.</p>
     <h3 style="margin:28px 0 10px">6. Mitgliedschaft</h3>
     <p>Die Daten aus dem Aufnahmeantrag verwenden wir nur zur Verwaltung der Mitgliedschaft (Art. 6 Abs. 1 lit. b DSGVO) und löschen sie nach dem Austritt, soweit keine gesetzlichen Aufbewahrungsfristen bestehen.</p>
     <h3 style="margin:28px 0 10px">7. Fotos von Veranstaltungen</h3>
@@ -606,7 +651,7 @@ footer a:hover{color:var(--gold2)}
 <footer><div class="wrap">
   <div class="fuss">
     <div><a class="marke" href="#start"><img width="611" height="606" src="img/knappen_bild2_png.jpg" alt=""><div><b>Knappenverein Walsum 2003 e.V.</b></div></a><div class="glueckauf">Glück auf!</div></div>
-    <div><h5>Besuchen</h5><ul><li>Teutonenstr. 11–13</li><li>47178 Duisburg</li><li><a href="#besuch">Mo – Do nach Anmeldung</a></li></ul></div>
+    <div><h5>Besuchen</h5><ul><li>Teutonenstr. 11–13</li><li>47178 Duisburg</li><li><a href="#besuch">Führungen nur auf Anfrage</a></li></ul></div>
     <div><h5>Kontakt</h5><ul><li>Telefon 0203 4799840</li><li>vorstand@walsumer-knappen.de</li><li><a href="#kontakt">Kontaktformular</a></li><li><a href="https://www.facebook.com/knappenverein.walsum" target="_blank" rel="noopener" data-fb=""><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path fill="currentColor" d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"></path></svg>Facebook: Knappenverein Walsum</a></li></ul></div>
     <div><h5>Verein</h5><ul><li><a href="#vorstand">Vorstand</a></li><li><a href="#steigerlied">Steigerlied</a></li><li><a href="#gaestebuch">Gästebuch</a></li><li><a href="#mitglied">Aufnahmeantrag</a></li><li><a href="#partner">Partner</a></li></ul></div>
   </div>
@@ -697,6 +742,28 @@ document.addEventListener('keydown', e => { if (!lb.classList.contains('offen'))
   if (e.key === 'Escape') schliesse(); if (e.key === 'ArrowRight') weiter(1); if (e.key === 'ArrowLeft') weiter(-1); });
 
 /* Formulare (Vorschau) */
+
+/* Gästebuch (Vorschau: Eintrag erscheint sofort mit „wartet auf Freigabe“) */
+(() => {
+  const form = document.querySelector('[data-gb]'); if (!form) return;
+  const liste = document.getElementById('gbEintraege'), leer = document.getElementById('gbLeer'), zahl = document.getElementById('gbZahl');
+  const txt = document.getElementById('g-txt'), zz = document.getElementById('gbZeichen');
+  const zaehle = () => { const n = liste.children.length; zahl.textContent = n + (n === 1 ? ' Eintrag' : ' Einträge'); leer.style.display = n ? 'none' : ''; };
+  txt.addEventListener('input', () => zz.textContent = txt.value.length + ' / 800');
+  form.querySelectorAll('[data-gruss]').forEach(b => b.addEventListener('click', () => { txt.value = (txt.value + b.dataset.gruss).slice(0, 800); txt.dispatchEvent(new Event('input')); txt.focus(); }));
+  form.addEventListener('submit', ev => {
+    ev.preventDefault(); if (!form.reportValidity()) return;
+    if (document.getElementById('g-web').value) return; // Spam-Falle
+    const name = document.getElementById('g-name').value.trim(), ort = document.getElementById('g-ort').value.trim(), rolle = document.getElementById('g-rolle').value;
+    const d = new Date().toLocaleDateString('de-DE', {day:'numeric', month:'long', year:'numeric'});
+    const el = document.createElement('article'); el.className = 'gb-eintrag';
+    el.innerHTML = `<div class="gb-av">${esc(name.charAt(0).toUpperCase())}</div><div><div class="gb-meta"><b>${esc(name)}</b>${ort ? `<span>aus ${esc(ort)}</span>` : ''}<span>· ${d}</span>${rolle ? `<span class="gb-tag">${esc(rolle)}</span>` : ''}</div><div class="gb-text">${esc(txt.value.trim())}</div><span class="gb-wartet">Vorschau – wartet auf Freigabe durch den Vorstand</span></div>`;
+    liste.prepend(el); zaehle();
+    form.reset(); zz.textContent = '0 / 800';
+    const m = document.getElementById('gbMeldung'); m.style.display = 'block'; setTimeout(() => m.style.display = 'none', 6000);
+  });
+  zaehle();
+})();
 document.querySelectorAll('[data-form]').forEach(f => f.querySelector('[data-senden]').addEventListener('click', () => { if (f.reportValidity()) f.querySelector('.meldung').style.display = 'block'; }));
 
 /* Menü + Seitenwechsel */
